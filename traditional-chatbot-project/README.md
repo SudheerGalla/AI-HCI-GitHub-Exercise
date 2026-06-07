@@ -126,8 +126,7 @@ Bot: Goodbye!
 Repository URL:
 
 ```text
-https://github.com/YOUR-GITHUB-USERNAME/traditional-chatbot-project
-```
+https://github.com/SudheerGalla/AI-HCI-GitHub-Exercise.git```
 
 ## Author
 
