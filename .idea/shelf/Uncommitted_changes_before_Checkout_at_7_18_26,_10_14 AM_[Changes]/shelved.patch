@@ -1,0 +1,184 @@
+Index: traditional-chatbot-project/README.md
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.BaseRevisionTextPatchEP
+<+># Traditional Rule-Based Chatbot Using Python and NLTK\n\n## Project Overview\n\nThis project demonstrates the development of a traditional rule-based chatbot using Python and the Natural Language Toolkit (NLTK). The chatbot uses predefined pattern-response pairs and regular expressions to interact with users. Unlike modern AI chatbots, this implementation does not use machine learning models or Large Language Models (LLMs).\n\nThe project was completed as part of the Artificial Intelligence for Human-Computer Interaction course at the University of the Cumberlands.\n\n## Features\n\nThe chatbot supports the following functions:\n\n* Greeting users\n* Displaying chatbot capabilities\n* Responding to course-related questions\n* Responding to schedule inquiries\n* Providing contact information\n* Handling malformed or unsupported input\n* Gracefully exiting the conversation\n\n## Technologies Used\n\n* Python 3\n* NLTK (Natural Language Toolkit)\n* IntelliJ IDEA\n* GitHub\n* Virtual Environment (venv)\n\n## Project Structure\n\n```text\ntraditional-chatbot-project/\n│\n├── chatbot.py\n├── README.md\n├── requirements.txt\n├── screenshots/\n└── venv/\n```\n\n## Installation\n\n### Clone the Repository\n\n```bash\ngit clone https://github.com/YOUR-GITHUB-USERNAME/traditional-chatbot-project.git\n```\n\n### Navigate to the Project Directory\n\n```bash\ncd traditional-chatbot-project\n```\n\n### Create Virtual Environment\n\n```bash\npython3 -m venv venv\n```\n\n### Activate Virtual Environment\n\nmacOS/Linux:\n\n```bash\nsource venv/bin/activate\n```\n\nWindows:\n\n```bash\nvenv\\Scripts\\activate\n```\n\n### Install Dependencies\n\n```bash\npip install -r requirements.txt\n```\n\n## Running the Chatbot\n\nExecute the chatbot using:\n\n```bash\npython chatbot.py\n```\n\nor\n\n```bash\npython3 chatbot.py\n```\n\n## Sample Commands\n\nTry the following inputs:\n\n```text\nhello\nhelp\ncourses\nschedule\ncontact\nbye\n```\n\n## Example Interaction\n\n```text\nYou: hello\n\nBot: Hello! How can I help you today?\n\nYou: help\n\nBot: I can answer questions about courses, schedules, and contact information.\n\nYou: bye\n\nBot: Goodbye!\n```\n\n## GitHub Repository\n\nRepository URL:\n\n```text\nhttps://github.com/SudheerGalla/AI-HCI-GitHub-Exercise.git```\n\n## Author\n\nSudheer Kumar Galla\n\nUniversity of the Cumberlands\n\nMSAI 631 – Artificial Intelligence for Human-Computer Interaction\n
+===================================================================
+diff --git a/traditional-chatbot-project/README.md b/traditional-chatbot-project/README.md
+--- a/traditional-chatbot-project/README.md	(revision 27b81bc65bb46b195f603b76189100af61178b7a)
++++ b/traditional-chatbot-project/README.md	(date 1781018572270)
+@@ -4,6 +4,8 @@
+ 
+ This project demonstrates the development of a traditional rule-based chatbot using Python and the Natural Language Toolkit (NLTK). The chatbot uses predefined pattern-response pairs and regular expressions to interact with users. Unlike modern AI chatbots, this implementation does not use machine learning models or Large Language Models (LLMs).
+ 
++The chatbot can also run as a small AI-as-a-Service API. External applications can send a message to the service over HTTP and receive a chatbot response as JSON.
++
+ The project was completed as part of the Artificial Intelligence for Human-Computer Interaction course at the University of the Cumberlands.
+ 
+ ## Features
+@@ -17,11 +19,13 @@
+ * Providing contact information
+ * Handling malformed or unsupported input
+ * Gracefully exiting the conversation
++* Exposing chatbot responses through a REST-style HTTP API
+ 
+ ## Technologies Used
+ 
+ * Python 3
+ * NLTK (Natural Language Toolkit)
++* Python HTTP server library
+ * IntelliJ IDEA
+ * GitHub
+ * Virtual Environment (venv)
+@@ -31,7 +35,8 @@
+ ```text
+ traditional-chatbot-project/
+ │
+-├── chatbot.py
++├── sample_chatbot.py
++├── chatbot_service.py
+ ├── README.md
+ ├── requirements.txt
+ ├── screenshots/
+@@ -83,13 +88,45 @@
+ Execute the chatbot using:
+ 
+ ```bash
+-python chatbot.py
++python sample_chatbot.py
++```
++
++or
++
++```bash
++python3 sample_chatbot.py
+ ```
+ 
+-or
++## Running as AI-as-a-Service
++
++Start the HTTP API service:
+ 
+ ```bash
+-python3 chatbot.py
++python chatbot_service.py --host 127.0.0.1 --port 8000
++```
++
++Check the service health:
++
++```bash
++curl http://127.0.0.1:8000/health
++```
++
++Send a chatbot message:
++
++```bash
++curl -X POST http://127.0.0.1:8000/chat \
++  -H "Content-Type: application/json" \
++  -d '{"message":"courses"}'
++```
++
++Example response:
++
++```json
++{
++  "service": "student-support-chatbot",
++  "message": "courses",
++  "response": "Available courses include AI, NLP, Human Computer Interaction, and Data Mining."
++}
+ ```
+ 
+ ## Sample Commands
+@@ -126,7 +163,8 @@
+ Repository URL:
+ 
+ ```text
+-https://github.com/SudheerGalla/AI-HCI-GitHub-Exercise.git```
++https://github.com/SudheerGalla/AI-HCI-GitHub-Exercise.git
++```
+ 
+ ## Author
+ 
+Index: traditional-chatbot-project/sample_chatbot.py
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.BaseRevisionTextPatchEP
+<+>from nltk.chat.util import Chat, reflections\n\npairs = [\n    [\n        r\"hi|hello|hey\",\n        [\"Hello! How can I help you today?\",\n         \"Hi there! Welcome.\"]\n    ],\n\n    [\n        r\"what can you do\",\n        [\"I can answer questions about courses, schedules, contact information, and basic greetings.\"]\n    ],\n\n    [\n        r\"courses\",\n        [\"Available courses include AI, NLP, Human Computer Interaction, and Data Mining.\"]\n    ],\n\n    [\n        r\"schedule\",\n        [\"Classes are generally available Monday through Friday.\"]\n    ],\n\n    [\n        r\"contact\",\n        [\"Please contact your instructor or university support office.\"]\n    ],\n\n    [\n        r\"(.*)\",\n        [\"Sorry, I do not understand that question. Please try another command.\"]\n    ]\n]\n\nchatbot = Chat(pairs, reflections)\n\nprint(\"Student Support Chatbot\")\nprint(\"Type 'quit' to exit.\")\n\nchatbot.converse()
+===================================================================
+diff --git a/traditional-chatbot-project/sample_chatbot.py b/traditional-chatbot-project/sample_chatbot.py
+--- a/traditional-chatbot-project/sample_chatbot.py	(revision 27b81bc65bb46b195f603b76189100af61178b7a)
++++ b/traditional-chatbot-project/sample_chatbot.py	(date 1781018547483)
+@@ -1,5 +1,7 @@
+ from nltk.chat.util import Chat, reflections
+ 
++FALLBACK_RESPONSE = "Sorry, I do not understand that question. Please try another command."
++
+ pairs = [
+     [
+         r"hi|hello|hey",
+@@ -8,7 +10,7 @@
+     ],
+ 
+     [
+-        r"what can you do",
++        r"help|what can you do",
+         ["I can answer questions about courses, schedules, contact information, and basic greetings."]
+     ],
+ 
+@@ -27,15 +29,45 @@
+         ["Please contact your instructor or university support office."]
+     ],
+ 
++    [
++        r"bye|goodbye",
++        ["Goodbye!"]
++    ],
++
+     [
+         r"(.*)",
+-        ["Sorry, I do not understand that question. Please try another command."]
++        [FALLBACK_RESPONSE]
+     ]
+ ]
+ 
+-chatbot = Chat(pairs, reflections)
++
++def create_chatbot():
++    return Chat(pairs, reflections)
++
++
++chatbot = create_chatbot()
+ 
+-print("Student Support Chatbot")
+-print("Type 'quit' to exit.")
++
++def get_bot_response(message):
++    clean_message = str(message).strip()
++    if not clean_message:
++        return "Please enter a question or command."
++
++    return chatbot.respond(clean_message) or FALLBACK_RESPONSE
++
++
++def run_cli():
++    print("Student Support Chatbot")
++    print("Type 'quit' to exit.")
+ 
+-chatbot.converse()
+\ No newline at end of file
++    while True:
++        user_input = input("You: ")
++        if user_input.strip().lower() in {"quit", "exit", "bye", "goodbye"}:
++            print("Bot: Goodbye!")
++            break
++
++        print(f"Bot: {get_bot_response(user_input)}")
++
++
++if __name__ == "__main__":
++    run_cli()
+Index: traditional-chatbot-project/requirements.txt
+===================================================================
+diff --git a/traditional-chatbot-project/requirements.txt b/traditional-chatbot-project/requirements.txt
+--- a/traditional-chatbot-project/requirements.txt	(revision 27b81bc65bb46b195f603b76189100af61178b7a)
++++ b/traditional-chatbot-project/requirements.txt	(date 1781018547559)
+@@ -1,0 +1,1 @@
++nltk==3.9.4

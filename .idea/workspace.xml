@@ -1,0 +1,198 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="AutoImportSettings">
+    <option name="autoReloadType" value="SELECTIVE" />
+  </component>
+  <component name="ChangeListManager">
+    <list default="true" id="03bdd640-a2d0-4e47-9e7e-8da3216d35ef" name="Changes" comment="" />
+    <option name="SHOW_DIALOG" value="false" />
+    <option name="HIGHLIGHT_CONFLICTS" value="true" />
+    <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
+    <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="EmbeddingIndexingInfo">
+    <option name="fileBasedEmbeddingIndicesEnabled" value="true" />
+  </component>
+  <component name="Git.Settings">
+    <option name="RECENT_BRANCH_BY_REPOSITORY">
+      <map>
+        <entry key="$PROJECT_DIR$" value="feature/traditional-chatbot-project" />
+      </map>
+    </option>
+    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
+  </component>
+  <component name="McpProjectServerCommands">
+    <commands />
+    <urls />
+  </component>
+  <component name="NextEditCompletionFeaturesState">
+    <decayedCancelled>
+      <entry key="MS100" value="1.2158790560061272" />
+      <entry key="MS500" value="2.1223554277598624" />
+      <entry key="S2" value="3.092003790052061" />
+      <entry key="S5" value="4.291224214834932" />
+      <entry key="S10" value="6.677632473750047" />
+      <entry key="S30" value="22.038808948882636" />
+      <entry key="S60" value="48.024170361924554" />
+      <entry key="M2" value="89.13993340647481" />
+      <entry key="M5" value="151.94792204797375" />
+      <entry key="M10" value="188.55846778572186" />
+      <entry key="M15" value="203.5759609670636" />
+      <entry key="M30" value="220.3138003782537" />
+      <entry key="H1" value="229.3979015193796" />
+      <entry key="H2" value="234.13231304118804" />
+      <entry key="H4" value="236.73456551725891" />
+      <entry key="D1" value="348.8211092289812" />
+      <entry key="W1" value="638.5877358112742" />
+    </decayedCancelled>
+    <decayedSelected>
+      <entry key="MS100" value="0.0" />
+      <entry key="MS500" value="9.33751430131013E-69" />
+      <entry key="S2" value="9.8675239225731E-18" />
+      <entry key="S5" value="1.743606578185501E-7" />
+      <entry key="S10" value="5.269525822659884E-4" />
+      <entry key="S30" value="0.12433328856203872" />
+      <entry key="S60" value="0.5091727137705518" />
+      <entry key="M2" value="1.1090018719086256" />
+      <entry key="M5" value="1.9317106598502987" />
+      <entry key="M10" value="2.386668689274749" />
+      <entry key="M15" value="2.570527823589173" />
+      <entry key="M30" value="2.774090597242008" />
+      <entry key="H1" value="2.884072155941349" />
+      <entry key="H2" value="2.941270021172402" />
+      <entry key="H4" value="2.971498281605946" />
+      <entry key="D1" value="3.5948757238048823" />
+      <entry key="W1" value="5.359787526670145" />
+    </decayedSelected>
+    <decayedShown>
+      <entry key="MS100" value="1.1678469807731409" />
+      <entry key="MS500" value="2.102600595073815" />
+      <entry key="S2" value="2.9668459919991523" />
+      <entry key="S5" value="4.0469418090473095" />
+      <entry key="S10" value="6.435553028734795" />
+      <entry key="S30" value="22.022845130288808" />
+      <entry key="S60" value="48.444220451474614" />
+      <entry key="M2" value="90.19293641145832" />
+      <entry key="M5" value="153.85060408495582" />
+      <entry key="M10" value="190.9286644202535" />
+      <entry key="M15" value="206.13496637048746" />
+      <entry key="M30" value="223.08182629943482" />
+      <entry key="H1" value="232.2788585652952" />
+      <entry key="H2" value="237.0720038802411" />
+      <entry key="H4" value="239.70526822912862" />
+      <entry key="D1" value="352.4158022811707" />
+      <entry key="W1" value="643.9474787044418" />
+    </decayedShown>
+  </component>
+  <component name="ProjectColorInfo">{
+  &quot;associatedIndex&quot;: 2,
+  &quot;fromUser&quot;: false
+}</component>
+  <component name="ProjectId" id="3Dh5K0Jg7EYI5Op3s7p2mplAbc9" />
+  <component name="ProjectViewState">
+    <option name="hideEmptyMiddlePackages" value="true" />
+    <option name="showLibraryContents" value="true" />
+  </component>
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "ModuleVcsDetector.initialDetectionPerformed": "true",
+    "Python.app.executor": "Run",
+    "RunOnceActivity.MCP Project settings loaded": "true",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252": "true",
+    "RunOnceActivity.git.unshallow": "true",
+    "RunOnceActivity.typescript.service.memoryLimit.init": "true",
+    "codeWithMe.voiceChat.enabledByDefault": "false",
+    "com.intellij.ml.llm.matterhorn.ej.ui.settings.DefaultModelSelectionForGA.v1": "true",
+    "git-widget-placeholder": "main",
+    "junie.onboarding.icon.badge.shown": "true",
+    "kotlin-language-version-configured": "true",
+    "node.js.detected.package.eslint": "true",
+    "node.js.detected.package.tslint": "true",
+    "node.js.selected.package.eslint": "(autodetect)",
+    "node.js.selected.package.tslint": "(autodetect)",
+    "nodejs_package_manager_path": "npm",
+    "project.structure.last.edited": "SDKs",
+    "project.structure.proportion": "0.15",
+    "project.structure.side.proportion": "0.2",
+    "to.speed.mode.migration.done": "true"
+  }
+}]]></component>
+  <component name="RecentsManager">
+    <key name="MoveFile.RECENT_KEYS">
+      <recent name="$PROJECT_DIR$/traditional-chatbot-project/screenshots" />
+    </key>
+  </component>
+  <component name="RunManager" selected="Python.app">
+    <configuration name="app" type="PythonConfigurationType" factoryName="Python" singleton="false" nameIsGenerated="true">
+      <option name="ENV_FILES" value="" />
+      <option name="INTERPRETER_OPTIONS" value="" />
+      <option name="PARENT_ENVS" value="true" />
+      <envs>
+        <env name="PYTHONUNBUFFERED" value="1" />
+      </envs>
+      <option name="SDK_HOME" value="$PROJECT_DIR$/dev-environment-exercise/venv/bin/python" />
+      <option name="SDK_NAME" value="Python 3.14 (AI-HCI-GitHub-Exercise)" />
+      <option name="WORKING_DIRECTORY" value="$PROJECT_DIR$/dev-environment-exercise" />
+      <option name="IS_MODULE_SDK" value="false" />
+      <option name="ADD_CONTENT_ROOTS" value="true" />
+      <option name="ADD_SOURCE_ROOTS" value="true" />
+      <option name="DEBUG_JUST_MY_CODE" value="false" />
+      <module name="" />
+      <option name="RUN_TOOL" value="" />
+      <option name="SCRIPT_NAME" value="$PROJECT_DIR$/dev-environment-exercise/app.py" />
+      <option name="PARAMETERS" value="" />
+      <option name="SHOW_COMMAND_LINE" value="false" />
+      <option name="EMULATE_TERMINAL" value="false" />
+      <option name="MODULE_MODE" value="false" />
+      <option name="REDIRECT_INPUT" value="false" />
+      <option name="INPUT_FILE" value="" />
+      <method v="2" />
+    </configuration>
+    <configuration name="sample_chatbot" type="PythonConfigurationType" factoryName="Python" nameIsGenerated="true">
+      <option name="ENV_FILES" value="" />
+      <option name="INTERPRETER_OPTIONS" value="" />
+      <option name="PARENT_ENVS" value="true" />
+      <envs>
+        <env name="PYTHONUNBUFFERED" value="1" />
+      </envs>
+      <option name="SDK_HOME" value="" />
+      <option name="WORKING_DIRECTORY" value="$PROJECT_DIR$/traditional-chatbot-project" />
+      <option name="IS_MODULE_SDK" value="false" />
+      <option name="ADD_CONTENT_ROOTS" value="true" />
+      <option name="ADD_SOURCE_ROOTS" value="true" />
+      <option name="DEBUG_JUST_MY_CODE" value="false" />
+      <module name="" />
+      <option name="RUN_TOOL" value="" />
+      <option name="SCRIPT_NAME" value="$PROJECT_DIR$/traditional-chatbot-project/sample_chatbot.py" />
+      <option name="PARAMETERS" value="" />
+      <option name="SHOW_COMMAND_LINE" value="false" />
+      <option name="EMULATE_TERMINAL" value="false" />
+      <option name="MODULE_MODE" value="false" />
+      <option name="REDIRECT_INPUT" value="false" />
+      <option name="INPUT_FILE" value="" />
+      <method v="2" />
+    </configuration>
+  </component>
+  <component name="SharedIndexes">
+    <attachedChunks>
+      <set>
+        <option value="bundled-jdk-30f59d01ecdd-37e91769500f-intellij.indexing.shared.core-IU-261.24374.151" />
+        <option value="bundled-js-predefined-d6986cc7102b-31caf2ab9e3c-JavaScript-IU-261.24374.151" />
+      </set>
+    </attachedChunks>
+  </component>
+  <component name="TaskManager">
+    <task active="true" id="Default" summary="Default task">
+      <changelist id="03bdd640-a2d0-4e47-9e7e-8da3216d35ef" name="Changes" comment="" />
+      <created>1778721393410</created>
+      <option name="number" value="Default" />
+      <option name="presentableId" value="Default" />
+      <updated>1778721393410</updated>
+    </task>
+    <servers />
+  </component>
+  <component name="TypeScriptGeneratedFilesManager">
+    <option name="version" value="3" />
+  </component>
+</project>
