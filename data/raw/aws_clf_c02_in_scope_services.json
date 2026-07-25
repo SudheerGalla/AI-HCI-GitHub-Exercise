@@ -1,0 +1,192 @@
+[
+  {
+    "doc_id": "clf-c02-services-analytics",
+    "title": "CLF-C02 In-Scope Services: Analytics",
+    "content": "As of 2026-07-25, the official AWS CLF-C02 in-scope services page lists these Analytics services. Amazon Athena is a serverless interactive query service for analyzing data in Amazon S3 with SQL. Amazon EMR runs big data frameworks such as Apache Spark and Hadoop for large-scale data processing. AWS Glue is a serverless data integration and extract, transform, and load service. Amazon Kinesis collects, processes, and analyzes real-time streaming data. Amazon OpenSearch Service runs managed search, log analytics, and observability workloads. Amazon QuickSight is a business intelligence service for dashboards and visual analytics. Amazon Redshift is a cloud data warehouse for analytical queries at scale. For exam preparation, remember that analytics services help collect, process, search, visualize, and query data.",
+    "source_url": "https://docs.aws.amazon.com/aws-certification/latest/cloud-practitioner-02/clf-02-in-scope-services.html",
+    "domain": "Cloud Technology and Services",
+    "topic": "Analytics services",
+    "document_type": "service-catalog-summary",
+    "last_reviewed": "2026-07-25"
+  },
+  {
+    "doc_id": "clf-c02-services-application-integration",
+    "title": "CLF-C02 In-Scope Services: Application Integration",
+    "content": "As of 2026-07-25, the official AWS CLF-C02 in-scope services page lists these Application Integration services. Amazon EventBridge is a serverless event bus for routing events between applications, AWS services, and SaaS systems. Amazon Simple Notification Service (Amazon SNS) is a publish-subscribe messaging service for fanout notifications. Amazon Simple Queue Service (Amazon SQS) is a managed message queue for decoupling application components. AWS Step Functions coordinates multi-step workflows with visual state machines. For exam preparation, remember that application integration services connect distributed components and support event-driven, asynchronous, and workflow-based designs.",
+    "source_url": "https://docs.aws.amazon.com/aws-certification/latest/cloud-practitioner-02/clf-02-in-scope-services.html",
+    "domain": "Cloud Technology and Services",
+    "topic": "Application integration services",
+    "document_type": "service-catalog-summary",
+    "last_reviewed": "2026-07-25"
+  },
+  {
+    "doc_id": "clf-c02-services-business-applications",
+    "title": "CLF-C02 In-Scope Services: Business Applications",
+    "content": "As of 2026-07-25, the official AWS CLF-C02 in-scope services page lists these Business Applications services. Amazon Connect is a cloud contact center service for customer service and support workflows. Amazon Simple Email Service (Amazon SES) is an email service for sending transactional, notification, and marketing email. For exam preparation, remember that business application services provide ready-to-use application capabilities rather than low-level infrastructure building blocks.",
+    "source_url": "https://docs.aws.amazon.com/aws-certification/latest/cloud-practitioner-02/clf-02-in-scope-services.html",
+    "domain": "Cloud Technology and Services",
+    "topic": "Business application services",
+    "document_type": "service-catalog-summary",
+    "last_reviewed": "2026-07-25"
+  },
+  {
+    "doc_id": "clf-c02-services-cloud-financial-management",
+    "title": "CLF-C02 In-Scope Services: Cloud Financial Management",
+    "content": "As of 2026-07-25, the official AWS CLF-C02 in-scope services page lists these Cloud Financial Management services. AWS Budgets tracks cost, usage, reservation, and Savings Plans targets and can alert when thresholds are reached. AWS Cost and Usage Reports provide detailed billing and usage data for analysis. AWS Cost Explorer visualizes and analyzes AWS costs and usage over time. AWS Marketplace is a curated digital catalog for finding, buying, deploying, and managing third-party software and services that run on AWS. For exam preparation, connect these services to cost visibility, budgeting, forecasting, and procurement.",
+    "source_url": "https://docs.aws.amazon.com/aws-certification/latest/cloud-practitioner-02/clf-02-in-scope-services.html",
+    "domain": "Billing, Pricing, and Support",
+    "topic": "Cloud financial management services",
+    "document_type": "service-catalog-summary",
+    "last_reviewed": "2026-07-25"
+  },
+  {
+    "doc_id": "clf-c02-services-compute",
+    "title": "CLF-C02 In-Scope Services: Compute",
+    "content": "As of 2026-07-25, the official AWS CLF-C02 in-scope services page lists these Compute services. AWS Batch runs batch computing jobs at scale. Amazon EC2 provides secure, resizable virtual servers called instances. AWS Elastic Beanstalk deploys and manages applications while handling provisioning, load balancing, scaling, and monitoring. Amazon Lightsail provides simplified virtual private servers, storage, databases, and networking for simple workloads. AWS Outposts extends AWS infrastructure and services to on-premises locations. For exam preparation, distinguish managed application platforms, virtual servers, batch processing, simplified VPS options, and hybrid infrastructure.",
+    "source_url": "https://docs.aws.amazon.com/aws-certification/latest/cloud-practitioner-02/clf-02-in-scope-services.html",
+    "domain": "Cloud Technology and Services",
+    "topic": "Compute services",
+    "document_type": "service-catalog-summary",
+    "last_reviewed": "2026-07-25"
+  },
+  {
+    "doc_id": "clf-c02-services-containers",
+    "title": "CLF-C02 In-Scope Services: Containers",
+    "content": "As of 2026-07-25, the official AWS CLF-C02 in-scope services page lists these Containers services. Amazon Elastic Container Registry (Amazon ECR) stores, shares, and manages container images. Amazon Elastic Container Service (Amazon ECS) runs and manages containers on AWS. Amazon Elastic Kubernetes Service (Amazon EKS) runs managed Kubernetes clusters. For exam preparation, remember that ECR stores images, ECS orchestrates containers with AWS-native control, and EKS provides managed Kubernetes.",
+    "source_url": "https://docs.aws.amazon.com/aws-certification/latest/cloud-practitioner-02/clf-02-in-scope-services.html",
+    "domain": "Cloud Technology and Services",
+    "topic": "Container services",
+    "document_type": "service-catalog-summary",
+    "last_reviewed": "2026-07-25"
+  },
+  {
+    "doc_id": "clf-c02-services-customer-enablement",
+    "title": "CLF-C02 In-Scope Services: Customer Enablement",
+    "content": "As of 2026-07-25, the official AWS CLF-C02 in-scope services page lists AWS Support under Customer Enablement. AWS Support provides support plans, technical guidance, account and billing help, documentation, AWS re:Post, health tools, and Trusted Advisor access depending on the selected plan. For exam preparation, know the difference between Basic, Developer, Business, Enterprise On-Ramp, and Enterprise support concepts at a high level.",
+    "source_url": "https://docs.aws.amazon.com/aws-certification/latest/cloud-practitioner-02/clf-02-in-scope-services.html",
+    "domain": "Billing, Pricing, and Support",
+    "topic": "Customer enablement services",
+    "document_type": "service-catalog-summary",
+    "last_reviewed": "2026-07-25"
+  },
+  {
+    "doc_id": "clf-c02-services-database",
+    "title": "CLF-C02 In-Scope Services: Database",
+    "content": "As of 2026-07-25, the official AWS CLF-C02 in-scope services page lists these Database services. Amazon Aurora is a MySQL- and PostgreSQL-compatible relational database built for the cloud. Amazon DocumentDB is a managed document database for JSON-like document workloads. Amazon DynamoDB is a serverless key-value and document NoSQL database. Amazon ElastiCache provides managed in-memory caching with Redis OSS and Memcached-compatible options. Amazon Neptune is a managed graph database. Amazon RDS is a managed relational database service for common database engines. For exam preparation, distinguish relational, NoSQL, document, cache, and graph database use cases.",
+    "source_url": "https://docs.aws.amazon.com/aws-certification/latest/cloud-practitioner-02/clf-02-in-scope-services.html",
+    "domain": "Cloud Technology and Services",
+    "topic": "Database services",
+    "document_type": "service-catalog-summary",
+    "last_reviewed": "2026-07-25"
+  },
+  {
+    "doc_id": "clf-c02-services-developer-tools",
+    "title": "CLF-C02 In-Scope Services: Developer Tools",
+    "content": "As of 2026-07-25, the official AWS CLF-C02 in-scope services page lists these Developer Tools services. AWS Command Line Interface (AWS CLI) lets users manage AWS services from a command-line shell. AWS CodeBuild compiles source code, runs tests, and produces deployment artifacts. AWS CodePipeline automates release pipelines for build, test, and deploy stages. AWS X-Ray helps analyze and debug distributed applications by tracing requests. For exam preparation, connect these services to command-line operations, CI/CD, build automation, release automation, and tracing.",
+    "source_url": "https://docs.aws.amazon.com/aws-certification/latest/cloud-practitioner-02/clf-02-in-scope-services.html",
+    "domain": "Cloud Technology and Services",
+    "topic": "Developer tools services",
+    "document_type": "service-catalog-summary",
+    "last_reviewed": "2026-07-25"
+  },
+  {
+    "doc_id": "clf-c02-services-end-user-computing",
+    "title": "CLF-C02 In-Scope Services: End User Computing",
+    "content": "As of 2026-07-25, the official AWS CLF-C02 in-scope services page lists these End User Computing services. Amazon AppStream 2.0 streams desktop applications to users from AWS. Amazon WorkSpaces provides managed virtual desktops. Amazon WorkSpaces Secure Browser provides a managed browser for secure access to internal websites and SaaS applications. For exam preparation, remember that these services deliver desktops, applications, or browser access to end users.",
+    "source_url": "https://docs.aws.amazon.com/aws-certification/latest/cloud-practitioner-02/clf-02-in-scope-services.html",
+    "domain": "Cloud Technology and Services",
+    "topic": "End user computing services",
+    "document_type": "service-catalog-summary",
+    "last_reviewed": "2026-07-25"
+  },
+  {
+    "doc_id": "clf-c02-services-frontend-web-mobile",
+    "title": "CLF-C02 In-Scope Services: Frontend Web and Mobile",
+    "content": "As of 2026-07-25, the official AWS CLF-C02 in-scope services page lists these Frontend Web and Mobile services. AWS Amplify helps developers build, deploy, host, and connect web and mobile applications to AWS backends. AWS AppSync is a managed GraphQL service for connecting applications to data sources. For exam preparation, connect Amplify to full-stack web and mobile application development and AppSync to managed GraphQL APIs.",
+    "source_url": "https://docs.aws.amazon.com/aws-certification/latest/cloud-practitioner-02/clf-02-in-scope-services.html",
+    "domain": "Cloud Technology and Services",
+    "topic": "Frontend web and mobile services",
+    "document_type": "service-catalog-summary",
+    "last_reviewed": "2026-07-25"
+  },
+  {
+    "doc_id": "clf-c02-services-iot",
+    "title": "CLF-C02 In-Scope Services: Internet of Things",
+    "content": "As of 2026-07-25, the official AWS CLF-C02 in-scope services page lists AWS IoT Core under Internet of Things. AWS IoT Core lets connected devices securely interact with cloud applications and other devices. For exam preparation, recognize AWS IoT Core as the main managed service for connecting, managing, and messaging with IoT devices at a high level.",
+    "source_url": "https://docs.aws.amazon.com/aws-certification/latest/cloud-practitioner-02/clf-02-in-scope-services.html",
+    "domain": "Cloud Technology and Services",
+    "topic": "Internet of Things services",
+    "document_type": "service-catalog-summary",
+    "last_reviewed": "2026-07-25"
+  },
+  {
+    "doc_id": "clf-c02-services-machine-learning",
+    "title": "CLF-C02 In-Scope Services: Machine Learning",
+    "content": "As of 2026-07-25, the official AWS CLF-C02 in-scope services page lists these Machine Learning services. Amazon Comprehend uses natural language processing to extract insights from text. Amazon Kendra is an intelligent enterprise search service. Amazon Lex builds conversational chatbots and voice interfaces. Amazon Polly converts text to lifelike speech. Amazon Q is a generative AI assistant for work, applications, data, and development tasks. Amazon Rekognition analyzes images and videos. Amazon SageMaker AI helps build, train, and deploy machine learning models. Amazon Textract extracts text and structured data from documents. Amazon Transcribe converts speech to text. Amazon Translate translates text between languages. For exam preparation, recognize the use case each AI or ML service addresses.",
+    "source_url": "https://docs.aws.amazon.com/aws-certification/latest/cloud-practitioner-02/clf-02-in-scope-services.html",
+    "domain": "Cloud Technology and Services",
+    "topic": "Machine learning services",
+    "document_type": "service-catalog-summary",
+    "last_reviewed": "2026-07-25"
+  },
+  {
+    "doc_id": "clf-c02-services-management-governance",
+    "title": "CLF-C02 In-Scope Services: Management and Governance",
+    "content": "As of 2026-07-25, the official AWS CLF-C02 in-scope services page lists these Management and Governance services. AWS Auto Scaling adjusts capacity to maintain performance and optimize cost. AWS CloudFormation provisions infrastructure as code with templates. AWS CloudTrail records account activity and API events. Amazon CloudWatch monitors metrics, logs, alarms, and events. AWS Compute Optimizer recommends resource configuration improvements. AWS Config tracks resource configuration and compliance. AWS Control Tower helps set up and govern a multi-account AWS environment. AWS Health Dashboard shows events that affect AWS accounts and services. AWS License Manager helps manage software licenses. AWS Management Console is the web interface for AWS services. AWS Organizations centrally manages multiple AWS accounts. AWS Service Catalog manages approved IT service portfolios. Service Quotas shows and manages AWS service quotas. AWS Systems Manager helps operate and manage AWS resources. AWS Trusted Advisor provides best-practice checks and recommendations. AWS Well-Architected Tool reviews workloads against AWS architectural best practices. For exam preparation, connect these services to monitoring, governance, automation, account management, operations, and best-practice review.",
+    "source_url": "https://docs.aws.amazon.com/aws-certification/latest/cloud-practitioner-02/clf-02-in-scope-services.html",
+    "domain": "Cloud Technology and Services",
+    "topic": "Management and governance services",
+    "document_type": "service-catalog-summary",
+    "last_reviewed": "2026-07-25"
+  },
+  {
+    "doc_id": "clf-c02-services-migration-transfer",
+    "title": "CLF-C02 In-Scope Services: Migration and Transfer",
+    "content": "As of 2026-07-25, the official AWS CLF-C02 in-scope services page lists these Migration and Transfer services. AWS Application Discovery Service collects information about on-premises servers for migration planning. AWS Application Migration Service helps migrate and modernize applications to AWS. AWS Database Migration Service (AWS DMS) migrates databases to and within AWS. Migration Evaluator helps build a data-driven business case for AWS migration. AWS Migration Hub provides a central place to track migration progress. AWS Schema Conversion Tool (AWS SCT) converts database schemas for migration between database engines. AWS Snow Family provides physical devices for moving large amounts of data or running edge compute in disconnected environments. For exam preparation, associate these services with discovery, migration tracking, database migration, schema conversion, business case analysis, and offline data transfer.",
+    "source_url": "https://docs.aws.amazon.com/aws-certification/latest/cloud-practitioner-02/clf-02-in-scope-services.html",
+    "domain": "Cloud Technology and Services",
+    "topic": "Migration and transfer services",
+    "document_type": "service-catalog-summary",
+    "last_reviewed": "2026-07-25"
+  },
+  {
+    "doc_id": "clf-c02-services-networking-content-delivery",
+    "title": "CLF-C02 In-Scope Services: Networking and Content Delivery",
+    "content": "As of 2026-07-25, the official AWS CLF-C02 in-scope services page lists these Networking and Content Delivery services. Amazon API Gateway creates, publishes, secures, monitors, and manages APIs. Amazon CloudFront is a content delivery network for low-latency delivery of content. AWS Direct Connect provides a dedicated network connection from on-premises locations to AWS. AWS Global Accelerator improves availability and performance for global applications. AWS PrivateLink provides private connectivity to services without exposing traffic to the public internet. Amazon Route 53 is a scalable DNS and domain registration service. AWS Transit Gateway connects VPCs and on-premises networks through a central hub. Amazon VPC provides logically isolated virtual networks in AWS. AWS VPN provides encrypted connectivity options. AWS Site-to-Site VPN connects on-premises networks to AWS over IPsec VPN. AWS Client VPN provides secure remote-user VPN access to AWS and on-premises resources. For exam preparation, distinguish DNS, CDN, private networking, hybrid connectivity, API front doors, and VPN options.",
+    "source_url": "https://docs.aws.amazon.com/aws-certification/latest/cloud-practitioner-02/clf-02-in-scope-services.html",
+    "domain": "Cloud Technology and Services",
+    "topic": "Networking and content delivery services",
+    "document_type": "service-catalog-summary",
+    "last_reviewed": "2026-07-25"
+  },
+  {
+    "doc_id": "clf-c02-services-security-identity-compliance",
+    "title": "CLF-C02 In-Scope Services: Security, Identity, and Compliance",
+    "content": "As of 2026-07-25, the official AWS CLF-C02 in-scope services page lists these Security, Identity, and Compliance services. AWS Artifact provides access to AWS security and compliance reports and agreements. AWS Audit Manager helps continuously audit AWS usage and collect evidence for compliance. AWS Certificate Manager (ACM) provisions and manages SSL/TLS certificates. AWS CloudHSM provides managed hardware security modules. Amazon Cognito adds user sign-up, sign-in, and access control to applications. Amazon Detective helps investigate security findings and suspicious activity. AWS Directory Service provides managed Microsoft Active Directory and directory options. AWS Firewall Manager centrally manages firewall rules across accounts and resources. Amazon GuardDuty detects threats and malicious activity. AWS Identity and Access Management (IAM) manages identities and permissions for AWS resources. AWS IAM Identity Center centrally manages workforce access to AWS accounts and applications. Amazon Inspector scans workloads for vulnerabilities and exposure. AWS Key Management Service (AWS KMS) creates and controls cryptographic keys. Amazon Macie discovers and helps protect sensitive data in Amazon S3. AWS Resource Access Manager (AWS RAM) shares AWS resources across accounts. AWS Secrets Manager stores, rotates, and retrieves secrets. AWS Security Hub aggregates and prioritizes security findings. AWS Shield provides managed DDoS protection. AWS WAF protects web applications from common web exploits. For exam preparation, separate identity and access, encryption keys, compliance evidence, threat detection, data protection, secrets, certificates, DDoS protection, and web application firewalls.",
+    "source_url": "https://docs.aws.amazon.com/aws-certification/latest/cloud-practitioner-02/clf-02-in-scope-services.html",
+    "domain": "Security and Compliance",
+    "topic": "Security identity and compliance services",
+    "document_type": "service-catalog-summary",
+    "last_reviewed": "2026-07-25"
+  },
+  {
+    "doc_id": "clf-c02-services-serverless",
+    "title": "CLF-C02 In-Scope Services: Serverless",
+    "content": "As of 2026-07-25, the official AWS CLF-C02 in-scope services page lists these Serverless services. AWS Fargate runs containers without requiring users to manage servers or clusters of EC2 instances. AWS Lambda runs code in response to events without provisioning or managing servers. For exam preparation, remember that serverless services reduce infrastructure management and can scale automatically based on workload demand.",
+    "source_url": "https://docs.aws.amazon.com/aws-certification/latest/cloud-practitioner-02/clf-02-in-scope-services.html",
+    "domain": "Cloud Technology and Services",
+    "topic": "Serverless services",
+    "document_type": "service-catalog-summary",
+    "last_reviewed": "2026-07-25"
+  },
+  {
+    "doc_id": "clf-c02-services-storage",
+    "title": "CLF-C02 In-Scope Services: Storage",
+    "content": "As of 2026-07-25, the official AWS CLF-C02 in-scope services page lists these Storage services. AWS Backup centrally manages and automates backups across AWS services. Amazon Elastic Block Store (Amazon EBS) provides block storage volumes for EC2 instances. Amazon Elastic File System (Amazon EFS) provides scalable shared file storage for Linux workloads. AWS Elastic Disaster Recovery helps recover applications to AWS after disasters. Amazon FSx provides managed file systems with options such as Windows File Server, Lustre, NetApp ONTAP, and OpenZFS. Amazon S3 is object storage for data such as backups, static assets, logs, and data lakes. Amazon S3 Glacier provides low-cost archive storage classes for long-term retention. AWS Storage Gateway connects on-premises environments with AWS cloud storage. For exam preparation, distinguish object storage, block storage, file storage, backup, archive, disaster recovery, and hybrid storage.",
+    "source_url": "https://docs.aws.amazon.com/aws-certification/latest/cloud-practitioner-02/clf-02-in-scope-services.html",
+    "domain": "Cloud Technology and Services",
+    "topic": "Storage services",
+    "document_type": "service-catalog-summary",
+    "last_reviewed": "2026-07-25"
+  }
+]

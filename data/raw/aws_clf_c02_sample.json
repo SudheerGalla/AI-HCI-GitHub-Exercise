@@ -1,0 +1,122 @@
+[
+  {
+    "doc_id": "aws-clf-c02-exam-guide",
+    "title": "AWS Certified Cloud Practitioner CLF-C02 Exam Guide",
+    "content": "The AWS Certified Cloud Practitioner CLF-C02 exam validates overall knowledge of the AWS Cloud independent of a specific job role. The exam guide identifies four content domains: Cloud Concepts at 24 percent, Security and Compliance at 30 percent, Cloud Technology and Services at 34 percent, and Billing, Pricing, and Support at 12 percent of scored content. The guide describes multiple-choice and multiple-response question formats and lists in-scope AWS services and technologies. This sample record is derived from public AWS exam guide learning objectives and is not an official exam question.",
+    "source_url": "https://docs.aws.amazon.com/aws-certification/latest/cloud-practitioner-02/cloud-practitioner-02.html",
+    "domain": "Cloud Concepts",
+    "topic": "CLF-C02 exam domains",
+    "document_type": "sample-summary",
+    "last_reviewed": "2026-07-25"
+  },
+  {
+    "doc_id": "aws-shared-responsibility",
+    "title": "AWS Shared Responsibility Model",
+    "content": "AWS describes cloud security and compliance as a shared responsibility between AWS and the customer. AWS is responsible for security of the cloud, including the infrastructure that runs AWS Cloud services. Customers are responsible for security in the cloud, which varies by selected services and includes customer data, identity and access controls, operating system or application configuration when applicable, and network controls such as security group configuration.",
+    "source_url": "https://aws.amazon.com/compliance/shared-responsibility-model/",
+    "domain": "Security and Compliance",
+    "topic": "Shared responsibility model",
+    "document_type": "sample-summary",
+    "last_reviewed": "2026-07-25"
+  },
+  {
+    "doc_id": "aws-overview-cloud-computing",
+    "title": "Overview of Amazon Web Services",
+    "content": "AWS provides cloud-based products such as compute, storage, databases, analytics, networking, management tools, security, and enterprise applications. The AWS overview explains that cloud computing lets customers access IT resources through the internet with pay-as-you-go pricing instead of large upfront hardware investments. Customers can provision resources quickly and scale capacity based on changing business needs.",
+    "source_url": "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/introduction.html",
+    "domain": "Cloud Concepts",
+    "topic": "Cloud value proposition",
+    "document_type": "sample-summary",
+    "last_reviewed": "2026-07-25"
+  },
+  {
+    "doc_id": "aws-well-architected",
+    "title": "AWS Well-Architected Framework",
+    "content": "The AWS Well-Architected Framework helps users understand the pros and cons of decisions made while building systems on AWS. It provides best practices for secure, reliable, efficient, cost-effective, and sustainable workloads. For Cloud Practitioner study, the framework is useful for understanding high-level design principles and tradeoffs rather than implementation-level architecture tasks.",
+    "source_url": "https://docs.aws.amazon.com/wellarchitected/2025-02-25/framework/welcome.html",
+    "domain": "Cloud Technology and Services",
+    "topic": "Well-Architected Framework",
+    "document_type": "sample-summary",
+    "last_reviewed": "2026-07-25"
+  },
+  {
+    "doc_id": "aws-billing-cost-management",
+    "title": "AWS Billing and Cost Management",
+    "content": "AWS Billing and Cost Management provides features to set up billing, retrieve and pay invoices, analyze costs, organize costs, plan usage, and optimize spending. CLF-C02 billing objectives include AWS Budgets, AWS Cost Explorer, AWS Pricing Calculator, consolidated billing with AWS Organizations, cost allocation tags, and AWS Cost and Usage Reports.",
+    "source_url": "https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/billing-what-is.html",
+    "domain": "Billing, Pricing, and Support",
+    "topic": "Billing and cost management",
+    "document_type": "sample-summary",
+    "last_reviewed": "2026-07-25"
+  },
+  {
+    "doc_id": "aws-support-plans",
+    "title": "AWS Support Plans",
+    "content": "AWS Support plans include Basic Support for all customers and paid plans that add technical support features. Basic Support includes account and billing support, support forums, service health checks, and documentation. Higher support plans provide additional technical support channels and response targets. CLF-C02 candidates should understand support resources such as AWS Support Center, AWS Trusted Advisor, AWS Health Dashboard, AWS re:Post, whitepapers, and official documentation.",
+    "source_url": "https://docs.aws.amazon.com/awssupport/latest/user/aws-support-plans.html",
+    "domain": "Billing, Pricing, and Support",
+    "topic": "Support resources",
+    "document_type": "sample-summary",
+    "last_reviewed": "2026-07-25"
+  },
+  {
+    "doc_id": "aws-in-scope-services",
+    "title": "CLF-C02 In-Scope AWS Services",
+    "content": "The CLF-C02 exam guide provides a non-exhaustive in-scope AWS services list grouped by categories such as analytics, compute, containers, databases, management and governance, migration and transfer, networking and content delivery, security identity and compliance, serverless, and storage. The list is subject to change, so learners should rely on current official AWS exam guide documentation.",
+    "source_url": "https://docs.aws.amazon.com/aws-certification/latest/cloud-practitioner-02/clf-02-in-scope-services.html",
+    "domain": "Cloud Technology and Services",
+    "topic": "In-scope services",
+    "document_type": "sample-summary",
+    "last_reviewed": "2026-07-25"
+  },
+  {
+    "doc_id": "aws-glossary",
+    "title": "AWS Glossary",
+    "content": "The AWS Glossary defines AWS terms and service names. It is useful for clarifying foundational vocabulary during Cloud Practitioner study. CloudMentor AI uses glossary-style records to explain terms but should cite source material and avoid unsupported claims when a term is not present in the local knowledge base.",
+    "source_url": "https://docs.aws.amazon.com/glossary/latest/reference/glos-chap.html",
+    "domain": "Cloud Concepts",
+    "topic": "AWS terminology",
+    "document_type": "sample-summary",
+    "last_reviewed": "2026-07-25"
+  },
+  {
+    "doc_id": "aws-iam-introduction",
+    "title": "AWS Identity and Access Management",
+    "content": "AWS Identity and Access Management (IAM) is a service that helps securely manage identities and access to AWS services and resources. With IAM, administrators can create and manage users, groups, roles, and policies and grant least-privilege permissions. CLF-C02 learners should understand that IAM supports authentication and authorization for AWS resources. IAM users represent long-term identities, IAM groups organize users, IAM roles provide temporary credentials, and IAM policies define allowed or denied actions on resources.",
+    "source_url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/introduction.html",
+    "domain": "Security and Compliance",
+    "topic": "Identity and access management",
+    "document_type": "sample-summary",
+    "last_reviewed": "2026-07-25"
+  },
+  {
+    "doc_id": "aws-ec2-concepts",
+    "title": "Amazon EC2 Concepts",
+    "content": "Amazon Elastic Compute Cloud (Amazon EC2) provides secure, resizable compute capacity in the AWS Cloud. An EC2 instance is a virtual server that runs in AWS and can host applications, websites, databases, development environments, and other workloads. Users choose instance types, Amazon Machine Images, storage, networking, and security group rules, then scale capacity up or down as requirements change. For CLF-C02, EC2 is a core compute service and contrasts with serverless services such as AWS Lambda because customers manage more of the operating system and instance configuration.",
+    "source_url": "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/concepts.html",
+    "domain": "Cloud Technology and Services",
+    "topic": "Compute services",
+    "document_type": "sample-summary",
+    "last_reviewed": "2026-07-25"
+  },
+  {
+    "doc_id": "aws-certification-benefits",
+    "title": "AWS Certification Benefits",
+    "content": "The benefit of taking and passing the AWS Certified Cloud Practitioner exam is that it validates foundational AWS Cloud knowledge with an industry-recognized credential. AWS Certification describes certifications as helping learners build credibility and confidence by validating cloud expertise. AWS says certified individuals can access benefits such as digital badges, a 50 percent exam discount voucher for recertification or another exam, and event recognition. Digital badges can help showcase certification status to employers and colleagues. For CLF-C02 preparation, taking the test can also guide structured study of AWS Cloud concepts, security, technology and services, and billing, pricing, and support.",
+    "source_url": "https://aws.amazon.com/certification/benefits/",
+    "domain": "Cloud Concepts",
+    "topic": "Certification value and benefits",
+    "document_type": "sample-summary",
+    "last_reviewed": "2026-07-25"
+  },
+  {
+    "doc_id": "aws-clf-c02-software-engineer-relevance",
+    "title": "CLF-C02 Value for Software Engineers",
+    "content": "For a software engineer, the AWS Certified Cloud Practitioner CLF-C02 exam is useful when the engineer builds, deploys, supports, or discusses applications that run on AWS. The exam guide says CLF-C02 validates overall AWS Cloud knowledge independent of a specific job role and validates the ability to explain AWS Cloud value, the shared responsibility model, the AWS Well-Architected Framework, security best practices, AWS Cloud costs and billing, core services such as compute, network, database, and storage, and AWS services for common use cases. That foundation helps software engineers communicate with cloud, DevOps, security, product, and operations teams; make better first-pass service choices; understand cost and security tradeoffs; and read AWS architecture discussions with less friction. CLF-C02 is not a deep software development exam: the exam guide says coding, cloud architecture design, troubleshooting, implementation, and load and performance testing are out of scope for the target candidate. For a software engineer, the practical value is foundational cloud literacy and credibility, not proof of advanced AWS development skill.",
+    "source_url": "https://docs.aws.amazon.com/aws-certification/latest/cloud-practitioner-02/cloud-practitioner-02.html",
+    "domain": "Cloud Concepts",
+    "topic": "Software engineer certification value",
+    "document_type": "sample-summary",
+    "last_reviewed": "2026-07-25"
+  }
+]

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Build CloudMentor AI"
+  short_description: "Build the CloudMentor AI RAG learning assistant"
+  default_prompt: "Use $build-cloudmentor-ai to build or continue the CloudMentor AI AWS Cloud Practitioner RAG chatbot."

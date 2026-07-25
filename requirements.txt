@@ -1,0 +1,9 @@
+gradio>=4.44
+sentence-transformers>=3.0
+faiss-cpu>=1.8
+PyMuPDF>=1.24
+beautifulsoup4>=4.12
+huggingface-hub>=0.36
+python-dotenv>=1.0
+pytest>=8.0
+ruff>=0.6

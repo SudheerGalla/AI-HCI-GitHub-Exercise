@@ -1,0 +1,122 @@
+[
+  {
+    "doc_id": "aws-genai-exam-context",
+    "title": "AWS AI and Generative AI Exam Context",
+    "content": "As of 2026-07-25, the official AWS CLF-C02 in-scope services page lists Machine Learning services such as Amazon Comprehend, Amazon Kendra, Amazon Lex, Amazon Polly, Amazon Q, Amazon Rekognition, Amazon SageMaker AI, Amazon Textract, Amazon Transcribe, and Amazon Translate. Amazon Bedrock is not listed on that CLF-C02 in-scope services page as of this review date, but it is an important AWS generative AI service that learners may encounter in current cloud discussions. For exam preparation, distinguish exam-scope AI services from broader AWS generative AI services. Use the official CLF-C02 in-scope services page for exam scope, and use Amazon Bedrock documentation for current generative AI architecture concepts such as foundation models, agents, guardrails, model evaluation, and Retrieval Augmented Generation (RAG).",
+    "source_url": "https://docs.aws.amazon.com/aws-certification/latest/cloud-practitioner-02/clf-02-in-scope-services.html",
+    "domain": "Cloud Technology and Services",
+    "topic": "AI and generative AI exam context",
+    "document_type": "service-summary",
+    "last_reviewed": "2026-07-25"
+  },
+  {
+    "doc_id": "aws-bedrock-overview",
+    "title": "Amazon Bedrock Overview",
+    "content": "Amazon Bedrock is a fully managed AWS service for building and scaling generative AI applications with secure, enterprise-grade access to foundation models. Bedrock provides access to foundation models from leading AI providers and supports use cases such as text generation, image generation, embeddings, chat, reasoning, tool use, and application integration depending on the model selected. Learners should understand that Bedrock is used when teams want to build generative AI applications without managing model infrastructure. Important Bedrock concepts include foundation models, model access, model inference APIs, embeddings, provisioned throughput, model customization, evaluations, Knowledge Bases, Agents, and Guardrails.",
+    "source_url": "https://docs.aws.amazon.com/bedrock/latest/userguide/what-is-bedrock.html",
+    "domain": "Cloud Technology and Services",
+    "topic": "Amazon Bedrock generative AI",
+    "document_type": "service-summary",
+    "last_reviewed": "2026-07-25"
+  },
+  {
+    "doc_id": "aws-bedrock-foundation-models",
+    "title": "Amazon Bedrock Foundation Models",
+    "content": "A foundation model is an AI model trained on large and diverse data that can support a wide range of use cases. Amazon Bedrock provides a catalog of foundation models and documents model availability, compatibility, model IDs, supported APIs, endpoints, Regions, lifecycle, and access management. When choosing a Bedrock model, consider capabilities such as modality, context window, embeddings, and tool use; API and endpoint compatibility; Regional availability or cross-Region inference profiles; cost; and throughput options. For Cloud Practitioner-style learning, remember that Bedrock abstracts model hosting while still requiring users to choose appropriate models, manage access, understand pricing, and design secure applications.",
+    "source_url": "https://docs.aws.amazon.com/bedrock/latest/userguide/models.html",
+    "domain": "Cloud Technology and Services",
+    "topic": "Foundation models",
+    "document_type": "service-summary",
+    "last_reviewed": "2026-07-25"
+  },
+  {
+    "doc_id": "aws-bedrock-rag-knowledge-bases",
+    "title": "Amazon Bedrock Knowledge Bases and RAG",
+    "content": "Retrieval Augmented Generation (RAG) improves generative AI responses by retrieving relevant information from a data source and adding that information to the prompt sent to a foundation model. Amazon Bedrock Knowledge Bases help build RAG applications by connecting data sources, retrieving relevant information, generating responses from retrieved context, and including citations so users can check original sources. Bedrock Knowledge Bases can use managed knowledge bases or customer-managed knowledge bases. In a RAG workflow, documents are typically parsed, split into chunks, converted to vector embeddings, stored in a vector index, retrieved by semantic similarity, and supplied as context to the model. RAG is useful when a model needs private, current, or domain-specific data without retraining the model.",
+    "source_url": "https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base.html",
+    "domain": "Cloud Technology and Services",
+    "topic": "Retrieval Augmented Generation",
+    "document_type": "service-summary",
+    "last_reviewed": "2026-07-25"
+  },
+  {
+    "doc_id": "aws-bedrock-agents",
+    "title": "Amazon Bedrock Agents",
+    "content": "Amazon Bedrock Agents help build generative AI applications that can understand user requests, break tasks into steps, collect information through conversation, call APIs through action groups, and query knowledge bases to improve accuracy. Agents orchestrate interactions between foundation models, data sources, software applications, and users. Amazon Bedrock manages parts of the agent runtime such as orchestration, prompt templates, memory, monitoring, encryption, permissions, and API invocation. As of 2026-07-25, AWS documentation notes that Amazon Bedrock Agents is now Amazon Bedrock Agents Classic and will no longer be open to new customers starting on 2026-07-30; AWS points users to Amazon Bedrock AgentCore for similar capabilities, while existing customers can continue using Agents Classic. For study purposes, connect Bedrock Agents to task automation and agentic AI, and connect Knowledge Bases to RAG-based grounding.",
+    "source_url": "https://docs.aws.amazon.com/bedrock/latest/userguide/agents.html",
+    "domain": "Cloud Technology and Services",
+    "topic": "AI agents",
+    "document_type": "service-summary",
+    "last_reviewed": "2026-07-25"
+  },
+  {
+    "doc_id": "aws-bedrock-guardrails",
+    "title": "Amazon Bedrock Guardrails",
+    "content": "Amazon Bedrock Guardrails help keep generative AI applications safe by evaluating user inputs and model responses. Guardrails can combine policies such as content filters, denied topics, sensitive information filters, word filters, contextual grounding checks, automated reasoning checks, and image content filters. A guardrail can be referenced during foundation model inference and can be used with Amazon Bedrock Agents and Amazon Bedrock Knowledge Bases. For study purposes, connect Guardrails to responsible AI controls, safety, hallucination reduction, data protection, and governance for generative AI applications.",
+    "source_url": "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails.html",
+    "domain": "Security and Compliance",
+    "topic": "Generative AI guardrails",
+    "document_type": "service-summary",
+    "last_reviewed": "2026-07-25"
+  },
+  {
+    "doc_id": "aws-bedrock-model-customization-evaluation",
+    "title": "Amazon Bedrock Model Customization and Evaluation",
+    "content": "Amazon Bedrock supports model customization methods that can improve foundation model performance for specific use cases, such as supervised fine-tuning, reinforcement fine-tuning, and distillation. Amazon Bedrock evaluations can assess foundation models, knowledge bases, and RAG sources. Evaluations can use automatic metrics, human workers, or an LLM as a judge, and can assess properties such as correctness or RAG retrieval and response quality. For study purposes, distinguish RAG from fine-tuning: RAG adds retrieved context at query time, while fine-tuning changes a model using training data.",
+    "source_url": "https://docs.aws.amazon.com/bedrock/latest/userguide/evaluation.html",
+    "domain": "Cloud Technology and Services",
+    "topic": "Model customization and evaluation",
+    "document_type": "service-summary",
+    "last_reviewed": "2026-07-25"
+  },
+  {
+    "doc_id": "aws-amazon-q-overview",
+    "title": "Amazon Q Developer and Amazon Q Business Overview",
+    "content": "Amazon Q is an AWS generative AI assistant family. The current CLF-C02 in-scope services page lists Amazon Q under Machine Learning. Amazon Q Developer helps users understand, build, extend, and operate AWS applications and workloads. Amazon Q Developer can answer questions about AWS architecture, resources, best practices, documentation, and support, and in IDEs Amazon Q Developer can provide code chat, inline code completions, code generation, security scans, upgrades, debugging help, and optimizations. Amazon Q Business is a fully managed generative AI assistant that can answer questions, summarize, generate content, and complete tasks based on enterprise data with permission-aware responses and citations. Amazon Q services are powered by Amazon Bedrock.",
+    "source_url": "https://docs.aws.amazon.com/amazonq/",
+    "domain": "Cloud Technology and Services",
+    "topic": "Amazon Q generative AI assistants",
+    "document_type": "service-summary",
+    "last_reviewed": "2026-07-25"
+  },
+  {
+    "doc_id": "aws-amazon-q-business-lifecycle-note",
+    "title": "Amazon Q Business Lifecycle Note",
+    "content": "As of 2026-07-25, the Amazon Q Business API Reference states that Amazon Q Business will no longer be open to new customers starting on 2026-07-31 and advises interested users to sign up before 2026-07-30. This note is included because Amazon Q is listed on the CLF-C02 in-scope services page, and service availability details can change. For exam preparation, rely on current AWS documentation and the official CLF-C02 in-scope services page when deciding what to study.",
+    "source_url": "https://docs.aws.amazon.com/amazonq/latest/api-reference/Welcome.html",
+    "domain": "Cloud Technology and Services",
+    "topic": "Amazon Q Business availability",
+    "document_type": "service-summary",
+    "last_reviewed": "2026-07-25"
+  },
+  {
+    "doc_id": "aws-sagemaker-ai-overview",
+    "title": "Amazon SageMaker AI Overview",
+    "content": "Amazon SageMaker AI is a fully managed machine learning service for building, training, and deploying ML models into production-ready hosted environments. AWS documentation says Amazon SageMaker was renamed Amazon SageMaker AI on 2024-12-03, while API namespaces, AWS CLI commands, managed policy names, service endpoints, CloudFormation resource names, service-linked roles, console URLs, and documentation URLs that use SageMaker remain unchanged for backward compatibility. For study purposes, connect SageMaker AI to the machine learning lifecycle, including data preparation, model building, training, deployment, monitoring, governance, and MLOps workflows.",
+    "source_url": "https://docs.aws.amazon.com/sagemaker/latest/dg/whatis.html",
+    "domain": "Cloud Technology and Services",
+    "topic": "Amazon SageMaker AI",
+    "document_type": "service-summary",
+    "last_reviewed": "2026-07-25"
+  },
+  {
+    "doc_id": "aws-kendra-rag-search",
+    "title": "Amazon Kendra Search and RAG",
+    "content": "Amazon Kendra is an intelligent enterprise search service that also provides Retrieval Augmented Generation functionality for applications. Kendra indexes documents directly or from third-party repositories and returns relevant information to users. Kendra can connect to Amazon Q Business and Amazon Bedrock for RAG chat solutions, and can power Amazon Lex bots with search-based answers. As of 2026-07-25, AWS documentation notes that Amazon Kendra will no longer be open to new customers starting on 2026-07-30 and points users to Amazon Bedrock Knowledge Bases for similar capabilities. For study purposes, understand Amazon Kendra as an enterprise search service that helps retrieve relevant passages from indexed documents, while Amazon Bedrock Knowledge Bases provide managed RAG workflows for generative AI applications.",
+    "source_url": "https://docs.aws.amazon.com/kendra/latest/dg/how-it-works.html",
+    "domain": "Cloud Technology and Services",
+    "topic": "Enterprise search and RAG",
+    "document_type": "service-summary",
+    "last_reviewed": "2026-07-25"
+  },
+  {
+    "doc_id": "aws-ai-ml-managed-services",
+    "title": "AWS Managed AI and ML Services",
+    "content": "AWS offers AI, ML, and generative AI services for common application needs, including Amazon Bedrock for generative AI applications and foundation models, Amazon Q for generative AI assistance, Amazon SageMaker AI for building and deploying ML models, Amazon Kendra for intelligent enterprise search and RAG, Amazon Comprehend for natural language processing, Amazon Lex for chatbots and voice interfaces, Amazon Polly for text-to-speech, Amazon Rekognition for image and video analysis, Amazon Textract for document text and data extraction, Amazon Transcribe for speech-to-text, and Amazon Translate for language translation. The CLF-C02 in-scope Machine Learning list includes managed AI services for common tasks. These services are useful when a team wants managed AI capabilities without building and training a custom model. For exam preparation, associate each service with its primary use case.",
+    "source_url": "https://docs.aws.amazon.com/aws-certification/latest/cloud-practitioner-02/clf-02-in-scope-services.html",
+    "domain": "Cloud Technology and Services",
+    "topic": "Managed AI and ML services",
+    "document_type": "service-summary",
+    "last_reviewed": "2026-07-25"
+  }
+]
