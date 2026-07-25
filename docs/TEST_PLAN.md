@@ -7,7 +7,7 @@ Testing covers local mock-mode operation, ingestion, retrieval, generation promp
 ## Automated Tests
 
 - Configuration validation.
-- Answer-mode validation for `rag`, `llm_fallback`, and `llm_only`.
+- Answer-mode validation for `rag_extractive`, `rag`, `llm_fallback`, and `llm_only`.
 - Text cleaning and chunking.
 - Metadata preservation.
 - Embedding and FAISS identifier mapping through persisted chunk/vector files.
@@ -16,6 +16,7 @@ Testing covers local mock-mode operation, ingestion, retrieval, generation promp
 - Domain filters.
 - Insufficient-evidence handling.
 - Prompt construction.
+- Extractive RAG answer formatting and recommended learning links.
 - Prompt-injection handling.
 - Quiz scoring and answer leakage prevention.
 - SQLite database initialization and progress persistence.
@@ -47,6 +48,7 @@ PYTHONPATH=src python -m unittest discover tests
 - Query shared responsibility and verify the top results include the AWS Shared Responsibility Model sample.
 - Query billing tools and verify AWS Billing and Cost Management appears.
 - Query representative in-scope services such as Amazon Kendra, AWS WAF, AWS Step Functions, Amazon EBS, AWS Snow Family, and Amazon Route 53.
+- Enable `rag_extractive` and verify answers are assembled from retrieved evidence with clickable recommended learning links.
 - Ask an unsupported cooking question and verify the insufficient-evidence state.
 - Enable `llm_fallback` and verify unsupported retrieval can produce an uncited local LLM fallback answer.
 - Enable `llm_only` and verify retrieval details and citations are empty.

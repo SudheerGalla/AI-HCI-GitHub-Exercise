@@ -9,7 +9,12 @@ from cloudmentor.generation.prompts import build_answer_prompt, build_llm_answer
 from cloudmentor.generation.providers import LLMProvider, create_provider
 from cloudmentor.models import AnswerResult, RetrievalHit
 from cloudmentor.retrieval import RetrievalEngine
-from cloudmentor.security import contains_secret_like_value, limit_text, redact_secret_like_values
+from cloudmentor.security import (
+    contains_secret_like_value,
+    escape_markdown_html,
+    limit_text,
+    redact_secret_like_values,
+)
 
 AI_SERVICE_ANCHOR_TERMS = {
     "agents",
@@ -106,6 +111,13 @@ class AnswerService:
                 explanation_length=explanation_length,
             )
 
+        if self.config.answer_mode == "rag_extractive":
+            return self._rag_extractive_answer(
+                cleaned_question,
+                hits,
+                explanation_length=explanation_length,
+            )
+
         return self._rag_answer(
             cleaned_question,
             hits,
@@ -145,6 +157,52 @@ class AnswerService:
             retrieval_details=[hit.to_dict() for hit in hits],
             insufficient_evidence=False,
             prompt=prompt,
+        )
+
+    def _rag_extractive_answer(
+        self,
+        question: str,
+        hits: list[RetrievalHit],
+        *,
+        explanation_length: str,
+    ) -> AnswerResult:
+        selected = _select_extractive_sentences(
+            question,
+            hits,
+            limit=_extractive_sentence_limit(explanation_length),
+        )
+        if not selected:
+            selected = [(_first_sentence(hits[0].text), hits[0])]
+
+        direct, direct_hit = selected[0]
+        key_points = selected[1:]
+        answer_hits = _unique_hits_from_selection(selected)
+        primary_source = answer_hits[0]
+
+        sections = [
+            f"Direct answer: {direct} [{direct_hit.rank}]",
+        ]
+        if key_points:
+            sections.append(
+                "Key points:\n"
+                + "\n".join(f"- {sentence} [{hit.rank}]" for sentence, hit in key_points)
+            )
+        sections.append(
+            "**Recommended learning link:** "
+            f"{_markdown_link(primary_source.title, primary_source.source_url)}"
+        )
+        sections.append("Citations:\n" + _citations_markdown(answer_hits))
+        sections.append(f"Study tip: {_extractive_study_tip(question, primary_source)}")
+
+        answer = redact_secret_like_values("\n\n".join(sections))
+        citations = _citations_from_hits(answer_hits)
+        self._remember(question, answer)
+        return AnswerResult(
+            answer=answer,
+            citations=citations,
+            retrieval_details=[hit.to_dict() for hit in hits],
+            insufficient_evidence=False,
+            prompt="rag_extractive mode builds answers directly from retrieved local evidence.",
         )
 
     def _llm_answer(
@@ -317,6 +375,115 @@ def _definition_hit_score(query_terms: set[str], hit: RetrievalHit) -> int:
 
 def _renumber_hits(hits: list[RetrievalHit]) -> list[RetrievalHit]:
     return [replace(hit, rank=rank) for rank, hit in enumerate(hits, start=1)]
+
+
+def _select_extractive_sentences(
+    question: str,
+    hits: list[RetrievalHit],
+    *,
+    limit: int,
+) -> list[tuple[str, RetrievalHit]]:
+    query_terms = _content_terms(question)
+    scored: list[tuple[int, int, str, RetrievalHit]] = []
+    seen_sentences: set[str] = set()
+    order = 0
+    for hit in hits:
+        hit_terms = _content_terms(f"{hit.title} {hit.topic}")
+        for sentence in _sentences(hit.text):
+            cleaned = _clean_sentence(sentence)
+            if not cleaned or cleaned.lower() in seen_sentences:
+                continue
+            seen_sentences.add(cleaned.lower())
+            sentence_terms = _content_terms(cleaned)
+            overlap = len(query_terms & sentence_terms)
+            source_boost = max(0, 5 - hit.rank)
+            title_boost = 3 if query_terms & hit_terms else 0
+            score = (overlap * 10) + title_boost + source_boost
+            scored.append((score, -order, cleaned, hit))
+            order += 1
+
+    scored.sort(reverse=True)
+    selected = [(sentence, hit) for score, _, sentence, hit in scored if score > 0]
+    if not selected:
+        selected = [(sentence, hit) for _, _, sentence, hit in scored]
+    return selected[:limit]
+
+
+def _extractive_sentence_limit(explanation_length: str) -> int:
+    normalized = explanation_length.strip().lower()
+    if normalized == "detailed":
+        return 5
+    if normalized == "step-by-step":
+        return 6
+    return 3
+
+
+def _unique_hits_from_selection(selected: list[tuple[str, RetrievalHit]]) -> list[RetrievalHit]:
+    hits: list[RetrievalHit] = []
+    seen: set[str] = set()
+    for _, hit in selected:
+        if hit.doc_id in seen:
+            continue
+        seen.add(hit.doc_id)
+        hits.append(hit)
+    return hits
+
+
+def _citations_markdown(hits: list[RetrievalHit]) -> str:
+    lines: list[str] = []
+    seen: set[str] = set()
+    for hit in hits:
+        if hit.doc_id in seen:
+            continue
+        seen.add(hit.doc_id)
+        lines.append(f"[{hit.rank}] {_markdown_link(hit.title, hit.source_url)}")
+    return "\n".join(lines)
+
+
+def _markdown_link(label: str, url: str) -> str:
+    safe_label = _escape_markdown_link_label(escape_markdown_html(label.strip()))
+    safe_url = url.strip().replace(" ", "%20").replace(")", "%29")
+    if not re.match(r"^https?://", safe_url, flags=re.IGNORECASE):
+        return safe_label
+    return f"[{safe_label}]({safe_url})"
+
+
+def _escape_markdown_link_label(value: str) -> str:
+    return value.replace("\\", "\\\\").replace("[", "\\[").replace("]", "\\]")
+
+
+def _extractive_study_tip(question: str, primary_source: RetrievalHit) -> str:
+    terms = _content_terms(question)
+    if terms & {"developer", "developers", "engineer", "engineers"}:
+        return (
+            "connect the cited concept to service choices, security responsibilities, "
+            "cost tradeoffs, and the role-specific limits of CLF-C02."
+        )
+    if {"compare", "difference", "versus", "vs"} & terms:
+        return (
+            "turn the cited points into a small comparison table: use case, operating model, "
+            "security responsibility, and cost signal."
+        )
+    return (
+        f"review {primary_source.title}, then explain the concept in one sentence and map it "
+        "to the matching CLF-C02 domain."
+    )
+
+
+def _sentences(value: str) -> list[str]:
+    return [sentence.strip() for sentence in re.split(r"(?<=[.!?])\s+", value) if sentence.strip()]
+
+
+def _first_sentence(value: str) -> str:
+    sentences = _sentences(value)
+    return _clean_sentence(sentences[0]) if sentences else value.strip()
+
+
+def _clean_sentence(value: str) -> str:
+    cleaned = redact_secret_like_values(value.strip())
+    if not cleaned or cleaned.startswith("-"):
+        return ""
+    return cleaned
 
 
 def _content_terms(value: str) -> set[str]:

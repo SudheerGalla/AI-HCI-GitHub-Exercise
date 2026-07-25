@@ -32,6 +32,28 @@ class IngestionTests(unittest.TestCase):
         self.assertEqual(chunks[0].domain, "Security and Compliance")
         self.assertEqual(chunks[0].faiss_id, 7)
 
+    def test_source_record_accepts_common_knowledge_base_aliases(self) -> None:
+        record = SourceRecord.from_dict(
+            {
+                "id": "aws-ec2-concepts",
+                "title": "Amazon EC2 Concepts",
+                "text": "Amazon EC2 provides secure, resizable compute capacity in the AWS Cloud. " * 2,
+                "url": "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/concepts.html",
+                "domain": "Cloud Technology and Services",
+                "topic": "Compute services",
+                "document_type": "sample-summary",
+                "last_reviewed": "2026-07-25",
+            }
+        )
+
+        validate_record(record)
+        self.assertEqual(record.doc_id, "aws-ec2-concepts")
+        self.assertEqual(record.content[:10], "Amazon EC2")
+        self.assertEqual(
+            record.source_url,
+            "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/concepts.html",
+        )
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -107,10 +107,28 @@ HTML = """<!doctype html>
 <script>
 const chat = document.getElementById("chat");
 let lastMessageId = null;
+function escapeHtml(text) {
+  return String(text)
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;")
+    .replaceAll("'", "&#039;");
+}
+function renderAssistantMarkdown(text) {
+  const escaped = escapeHtml(text || "");
+  return escaped
+    .replace(/\\[([^\\]]+)\\]\\((https?:\\/\\/[^\\s)]+)\\)/g, '<a href="$2" target="_blank" rel="noopener noreferrer">$1</a>')
+    .replaceAll("\\n", "<br>");
+}
 function addMessage(role, text) {
   const p = document.createElement("p");
   p.className = "msg " + role;
-  p.textContent = (role === "user" ? "You: " : "CloudMentor AI: ") + text;
+  if (role === "assistant") {
+    p.innerHTML = "CloudMentor AI: " + renderAssistantMarkdown(text);
+  } else {
+    p.textContent = "You: " + text;
+  }
   chat.appendChild(p);
   chat.scrollTop = chat.scrollHeight;
 }

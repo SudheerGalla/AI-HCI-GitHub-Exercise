@@ -20,6 +20,27 @@ def _bool_env(name: str, default: bool) -> bool:
     return raw.strip().lower() in {"1", "true", "yes", "on"}
 
 
+def _normalize_model_provider(value: str) -> str:
+    provider = value.strip().lower().replace("-", "_")
+    aliases = {
+        "local": "ollama",
+        "local_llm": "ollama",
+        "local_ollama": "ollama",
+        "llamacpp": "llama_cpp",
+        "llama.cpp": "llama_cpp",
+    }
+    return aliases.get(provider, provider)
+
+
+def _normalize_answer_mode(value: str) -> str:
+    mode = value.strip().lower().replace("-", "_")
+    aliases = {
+        "extractive": "rag_extractive",
+        "rag_extract": "rag_extractive",
+    }
+    return aliases.get(mode, mode)
+
+
 @dataclass(slots=True)
 class CloudMentorConfig:
     root_dir: Path
@@ -63,7 +84,9 @@ class CloudMentorConfig:
             return path.resolve()
 
         data_dir = path_env("CLOUDMENTOR_DATA_DIR", "data")
-        model_provider = _env_value("CLOUDMENTOR_MODEL_PROVIDER", "LLM_PROVIDER", default="mock").lower()
+        model_provider = _normalize_model_provider(
+            _env_value("CLOUDMENTOR_MODEL_PROVIDER", "LLM_PROVIDER", default="mock")
+        )
         config = cls(
             root_dir=root,
             data_dir=data_dir,
@@ -78,7 +101,9 @@ class CloudMentorConfig:
                 "CLOUDMENTOR_EMBEDDING_MODEL", "sentence-transformers/all-MiniLM-L6-v2"
             ),
             model_provider=model_provider,
-            answer_mode=_env_value("CLOUDMENTOR_ANSWER_MODE", default="rag"),
+            answer_mode=_normalize_answer_mode(
+                _env_value("CLOUDMENTOR_ANSWER_MODE", default="rag_extractive")
+            ),
             model_name=_env_value(
                 "CLOUDMENTOR_MODEL_NAME",
                 "LLM_MODEL",
@@ -123,11 +148,13 @@ class CloudMentorConfig:
             "huggingface",
         }:
             raise ValueError(
-                "CLOUDMENTOR_MODEL_PROVIDER must be mock, ollama, llama_cpp, openai, "
-                "gemini, xai, or huggingface"
+                "CLOUDMENTOR_MODEL_PROVIDER must be mock, local, ollama, llama_cpp, "
+                "openai, gemini, xai, or huggingface"
             )
-        if self.answer_mode not in {"rag", "llm_fallback", "llm_only"}:
-            raise ValueError("CLOUDMENTOR_ANSWER_MODE must be rag, llm_fallback, or llm_only")
+        if self.answer_mode not in {"rag_extractive", "rag", "llm_fallback", "llm_only"}:
+            raise ValueError(
+                "CLOUDMENTOR_ANSWER_MODE must be rag_extractive, rag, llm_fallback, or llm_only"
+            )
         if self.retrieval_top_k < 1:
             raise ValueError("CLOUDMENTOR_RETRIEVAL_TOP_K must be at least 1")
         if not 0 <= self.relevance_threshold <= 1:

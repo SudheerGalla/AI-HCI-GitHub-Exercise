@@ -69,6 +69,53 @@ class RetrievalGenerationTests(unittest.TestCase):
             self.assertFalse(ec2_answer.insufficient_evidence)
             self.assertIn("virtual server", ec2_answer.answer)
 
+    def test_rag_extractive_assembles_answer_with_recommended_learning_link(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            config = self._config(tmp, answer_mode="rag_extractive")
+            build_index(
+                config,
+                source_paths=[config.sample_dir / "aws_clf_c02_sample.json"],
+                prefer_sentence_transformers=False,
+            )
+            answer = AnswerService(config).answer("What is an EC2 instance?")
+
+            self.assertFalse(answer.insufficient_evidence)
+            self.assertIn("Direct answer:", answer.answer)
+            self.assertIn("virtual server", answer.answer)
+            self.assertIn("**Recommended learning link:**", answer.answer)
+            self.assertIn("[Amazon EC2 Concepts](", answer.answer)
+            self.assertIn("https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/concepts.html", answer.answer)
+            self.assertNotIn("Mock", answer.answer)
+            self.assertEqual([item["title"] for item in answer.citations], ["Amazon EC2 Concepts"])
+
+    def test_rag_extractive_does_not_require_model_provider_api_key(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path.cwd()
+            env = {
+                "CLOUDMENTOR_SAMPLE_DIR": str(root / "data/sample"),
+                "CLOUDMENTOR_PROCESSED_DIR": str(Path(tmp) / "processed"),
+                "CLOUDMENTOR_DB_PATH": str(Path(tmp) / "app.sqlite"),
+                "CLOUDMENTOR_CHUNKS_PATH": str(Path(tmp) / "chunks.json"),
+                "CLOUDMENTOR_VECTORS_PATH": str(Path(tmp) / "vectors.json"),
+                "CLOUDMENTOR_INDEX_PATH": str(Path(tmp) / "faiss.index"),
+                "CLOUDMENTOR_MODEL_PROVIDER": "openai",
+                "CLOUDMENTOR_ANSWER_MODE": "rag_extractive",
+                "CLOUDMENTOR_PROVIDER_API_KEY": "",
+            }
+            with patch.dict(os.environ, env, clear=True):
+                config = CloudMentorConfig.from_env(root)
+                build_index(
+                    config,
+                    source_paths=[config.sample_dir / "aws_clf_c02_sample.json"],
+                    prefer_sentence_transformers=False,
+                )
+                answer = AnswerService(config).answer("What is IAM?")
+
+            self.assertFalse(answer.insufficient_evidence)
+            self.assertIn("Identity and Access Management", answer.answer)
+            self.assertIn("**Recommended learning link:**", answer.answer)
+            self.assertNotIn("Provider error", answer.answer)
+
     def test_certification_benefits_question_uses_benefits_source(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             config = self._config(tmp)

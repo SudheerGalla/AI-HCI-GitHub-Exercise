@@ -27,14 +27,14 @@ class SourceRecord:
     @classmethod
     def from_dict(cls, value: dict[str, Any]) -> SourceRecord:
         return cls(
-            doc_id=str(value.get("doc_id", "")).strip(),
-            title=str(value.get("title", "")).strip(),
-            content=str(value.get("content", "")).strip(),
-            source_url=str(value.get("source_url", "")).strip(),
-            domain=str(value.get("domain", "")).strip(),
-            topic=str(value.get("topic", "")).strip(),
-            document_type=str(value.get("document_type", "")).strip(),
-            last_reviewed=str(value.get("last_reviewed", "")).strip(),
+            doc_id=_string_field(value, "doc_id", "id"),
+            title=_string_field(value, "title", "source"),
+            content=_string_field(value, "content", "text"),
+            source_url=_string_field(value, "source_url", "url"),
+            domain=_string_field(value, "domain"),
+            topic=_string_field(value, "topic"),
+            document_type=_string_field(value, "document_type"),
+            last_reviewed=_string_field(value, "last_reviewed"),
         )
 
     def to_dict(self) -> dict[str, Any]:
@@ -127,3 +127,11 @@ class QuizResult:
 
 def utc_now_iso() -> str:
     return datetime.now(tz=UTC).replace(microsecond=0).isoformat()
+
+
+def _string_field(value: dict[str, Any], *names: str) -> str:
+    for name in names:
+        raw = value.get(name)
+        if raw is not None and str(raw).strip():
+            return str(raw).strip()
+    return ""

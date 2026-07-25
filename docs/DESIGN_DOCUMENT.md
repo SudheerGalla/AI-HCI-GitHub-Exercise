@@ -9,8 +9,9 @@ Cloud Practitioner learners need an interface that combines question answering, 
 - Ingest approved AWS learning records.
 - Build a local retrieval index.
 - Answer learner questions with citations.
-- Decline unsupported questions when evidence is insufficient in `rag` mode.
-- Optionally use `llm_fallback` or `llm_only` answer modes for uncited local LLM tutoring.
+- Decline unsupported questions when evidence is insufficient in local RAG modes.
+- Provide a `rag_extractive` mode that assembles answers directly from retrieved passages and includes a recommended learning URL in the chat answer.
+- Optionally use `llm_fallback` or `llm_only` answer modes for uncited no-token local LLM tutoring.
 - Generate original multiple-choice practice questions.
 - Explain correct and incorrect quiz answers after submission.
 - Track attempts and scores by CLF-C02 domain.
@@ -45,7 +46,8 @@ flowchart TD
     I --> K[QuizEngine]
     I --> L[(SQLite ProgressStore)]
     G --> J
-    J --> M[Mock, Ollama, or llama.cpp provider]
+    J --> M[Optional model provider]
+    J --> N[Extractive answer builder]
 ```
 
 ## Offline Indexing Flow
@@ -71,13 +73,16 @@ sequenceDiagram
     participant UI
     participant App
     participant Retriever
-    participant LLM as Local provider
+    participant LLM as Optional provider
+    participant Extract as Extractive builder
     participant DB as SQLite
     User->>UI: Ask question
     UI->>App: Question and controls
     App->>Retriever: Search local index
     Retriever-->>App: Ranked evidence
-    App->>LLM: Controlled prompt with evidence
+    App->>Extract: Assemble answer from evidence in rag_extractive mode
+    App->>LLM: Controlled prompt with evidence in model-backed modes
+    Extract-->>App: Source-faithful answer and learning link
     LLM-->>App: Draft answer
     App->>DB: Store message and citations
     App-->>UI: Answer, sources, status
@@ -85,9 +90,12 @@ sequenceDiagram
 
 ## Answer Modes
 
-- `rag`: Search the local index and answer only from retrieved evidence.
+- `rag_extractive`: Search the local index and answer directly from retrieved evidence without calling a model provider. This is the default recommended mode for exam-prep facts and includes a recommended learning URL in the chat answer.
+- `rag`: Search the local index, build a controlled evidence prompt, and ask the configured model provider to generate a cited answer.
 - `llm_fallback`: Search the local index first; if retrieval has no hits, ask the configured local LLM and label the response as uncited.
 - `llm_only`: Skip retrieval and ask the configured local LLM directly. This mode does not return local source citations.
+
+`CLOUDMENTOR_MODEL_PROVIDER=local` is a no-token alias for local Ollama. `CLOUDMENTOR_MODEL_PROVIDER=llama_cpp` targets a local llama.cpp-compatible server. Hosted providers remain optional and require provider-specific API keys.
 
 ## Interface Design
 

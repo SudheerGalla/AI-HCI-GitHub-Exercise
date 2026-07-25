@@ -26,6 +26,23 @@ class ConfigTests(unittest.TestCase):
         self.assertEqual(config.answer_mode, "llm_fallback")
         self.assertEqual(config.retrieval_top_k, 3)
 
+    def test_default_answer_mode_is_rag_extractive(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp, patch.dict(os.environ, {}, clear=True):
+            config = CloudMentorConfig.from_env(Path(tmp))
+
+        self.assertEqual(config.answer_mode, "rag_extractive")
+
+    def test_answer_mode_aliases_are_normalized(self) -> None:
+        aliases = ["extractive", "rag-extractive", "rag_extract"]
+        for alias in aliases:
+            with self.subTest(alias=alias), tempfile.TemporaryDirectory() as tmp, patch.dict(
+                os.environ,
+                {"CLOUDMENTOR_ANSWER_MODE": alias},
+                clear=True,
+            ):
+                config = CloudMentorConfig.from_env(Path(tmp))
+                self.assertEqual(config.answer_mode, "rag_extractive")
+
     def test_invalid_provider_is_rejected(self) -> None:
         with tempfile.TemporaryDirectory() as tmp, patch.dict(
             os.environ, {"CLOUDMENTOR_MODEL_PROVIDER": "remote-paid-api"}, clear=False
@@ -51,6 +68,31 @@ class ConfigTests(unittest.TestCase):
                 config = CloudMentorConfig.from_env(Path(tmp))
                 self.assertEqual(config.model_name, model_name)
                 self.assertEqual(config.provider_url, provider_url)
+
+    def test_local_provider_alias_uses_ollama_without_api_key(self) -> None:
+        aliases = ["local", "local_llm", "local-llm", "local_ollama"]
+        for alias in aliases:
+            with self.subTest(alias=alias), tempfile.TemporaryDirectory() as tmp, patch.dict(
+                os.environ,
+                {"CLOUDMENTOR_MODEL_PROVIDER": alias},
+                clear=True,
+            ):
+                config = CloudMentorConfig.from_env(Path(tmp))
+                self.assertEqual(config.model_provider, "ollama")
+                self.assertEqual(config.model_name, "qwen3:4b")
+                self.assertEqual(config.provider_url, "http://localhost:11434")
+                self.assertEqual(config.provider_api_key, "")
+
+    def test_llama_cpp_provider_aliases_are_normalized(self) -> None:
+        aliases = ["llama.cpp", "llamacpp", "llama-cpp"]
+        for alias in aliases:
+            with self.subTest(alias=alias), tempfile.TemporaryDirectory() as tmp, patch.dict(
+                os.environ,
+                {"CLOUDMENTOR_MODEL_PROVIDER": alias},
+                clear=True,
+            ):
+                config = CloudMentorConfig.from_env(Path(tmp))
+                self.assertEqual(config.model_provider, "llama_cpp")
 
     def test_llm_aliases_configure_huggingface_provider(self) -> None:
         with tempfile.TemporaryDirectory() as tmp, patch.dict(

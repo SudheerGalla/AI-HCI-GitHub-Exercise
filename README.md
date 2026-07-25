@@ -10,7 +10,7 @@ The bundled sample data exists so the app and tests run without network access. 
 - Configurable chunking, metadata preservation, embeddings, and persisted vector metadata.
 - Sentence Transformers and FAISS support when installed.
 - Deterministic hash embeddings and mock LLM mode for tests and demonstrations.
-- Model provider options for deterministic mock mode, local Ollama, local llama.cpp, Hugging Face, OpenAI, Google Gemini, and xAI Grok.
+- Model provider options for deterministic mock mode, no-token local Ollama, local llama.cpp, Hugging Face, OpenAI, Google Gemini, and xAI Grok.
 - Gradio Blocks UI when Gradio is installed.
 - Built-in stdlib browser UI fallback when Gradio is unavailable.
 - Practice quiz generation, answer explanations, score tracking, weak-topic summary, and feedback capture.
@@ -48,7 +48,7 @@ Core code lives under `src/cloudmentor/`:
 
 - Python 3.11 or newer.
 - Optional for full RAG stack: Gradio, Sentence Transformers, FAISS CPU, PyMuPDF, Beautiful Soup.
-- Optional local LLM: Ollama or llama.cpp with a local model such as Qwen3-4B in a suitable quantized format.
+- Optional no-token local LLM: Ollama or llama.cpp with a local model such as Qwen3-4B, Llama, Mistral, or another suitable quantized model your machine can run.
 - Optional hosted LLM API: Hugging Face, OpenAI, Google Gemini, or xAI API key if you choose a hosted provider.
 
 CloudMentor AI does not require Hugging Face, OpenAI, Gemini, xAI, AWS credentials, paid APIs, or AWS cloud resources in default local/mock mode. Hosted LLM APIs require your own provider API key and may require billing or have changing free-tier limits.
@@ -78,12 +78,14 @@ Copy `.env.example` only if you need custom paths or provider settings. Do not c
 Common settings:
 
 - `CLOUDMENTOR_MODEL_PROVIDER=mock`
+- `CLOUDMENTOR_MODEL_PROVIDER=local`
 - `CLOUDMENTOR_MODEL_PROVIDER=ollama`
 - `CLOUDMENTOR_MODEL_PROVIDER=llama_cpp`
 - `CLOUDMENTOR_MODEL_PROVIDER=huggingface`
 - `CLOUDMENTOR_MODEL_PROVIDER=openai`
 - `CLOUDMENTOR_MODEL_PROVIDER=gemini`
 - `CLOUDMENTOR_MODEL_PROVIDER=xai`
+- `CLOUDMENTOR_ANSWER_MODE=rag_extractive`
 - `CLOUDMENTOR_ANSWER_MODE=rag`
 - `CLOUDMENTOR_ANSWER_MODE=llm_fallback`
 - `CLOUDMENTOR_ANSWER_MODE=llm_only`
@@ -99,26 +101,41 @@ Common settings:
 - `CLOUDMENTOR_RETRIEVAL_TOP_K=4`
 - `CLOUDMENTOR_RELEVANCE_THRESHOLD=0.12`
 
-Compatibility aliases are also supported: `LLM_PROVIDER`, `LLM_MODEL`, `LLM_MAX_TOKENS`, and `LLM_TEMPERATURE`. For Hugging Face, `HF_TOKEN` is the recommended token variable.
+Compatibility aliases are also supported: `LLM_PROVIDER`, `LLM_MODEL`, `LLM_MAX_TOKENS`, and `LLM_TEMPERATURE`. `CLOUDMENTOR_MODEL_PROVIDER=local`, `local_llm`, or `local-llm` maps to local Ollama. `llamacpp`, `llama.cpp`, and `llama-cpp` map to `llama_cpp`. For Hugging Face, `HF_TOKEN` is the recommended token variable.
 
 Answer modes:
 
-- `rag`: default. Answer only when local retrieved evidence is available.
+- `rag_extractive`: default and recommended for exam prep. Retrieve local evidence and assemble the answer directly from the best passages, with a clickable recommended learning link in the chat answer. This mode does not require a running LLM.
+- `rag`: retrieve local evidence, then ask the configured model provider to generate the final cited answer.
 - `llm_fallback`: use local retrieved evidence first, then ask the configured LLM when retrieval has no hits.
 - `llm_only`: bypass local retrieval and ask the configured LLM directly. Answers will not have local source citations.
 
-RAG note: CloudMentor retrieves from the local knowledge base and uses the selected LLM to generate an answer. External LLMs are not treated as source databases. In `llm_fallback` or `llm_only`, hosted LLM responses are useful for broader tutoring, but uncited answers should still be verified against AWS documentation for exam decisions.
+RAG note: CloudMentor retrieves from the local knowledge base first. `rag_extractive` is the most source-faithful mode because it does not rewrite facts through an LLM. External LLMs are not treated as source databases. In `llm_fallback` or `llm_only`, hosted LLM responses are useful for broader tutoring, but uncited answers should still be verified against AWS documentation for exam decisions.
 
-## Ollama Option
+## No-Token Local LLM Option
+
+For the simplest local LLM setup, use Ollama. This does not require OpenAI, Hugging Face, Gemini, xAI, or AWS API tokens. It does require the Ollama app/service and a local model downloaded to your machine.
 
 Install Ollama separately, then pull a model only after you approve the disk usage:
 
 ```bash
 ollama pull qwen3:4b
-CLOUDMENTOR_MODEL_PROVIDER=ollama CLOUDMENTOR_ANSWER_MODE=llm_fallback CLOUDMENTOR_MODEL_NAME=qwen3:4b PYTHONPATH=src python app.py --server gradio
+CLOUDMENTOR_MODEL_PROVIDER=local CLOUDMENTOR_ANSWER_MODE=llm_fallback CLOUDMENTOR_MODEL_NAME=qwen3:4b PYTHONPATH=src python app.py --server gradio
 ```
 
 CloudMentor AI never downloads multi-gigabyte models automatically.
+
+To bypass retrieval entirely and ask the local LLM directly:
+
+```bash
+CLOUDMENTOR_MODEL_PROVIDER=local CLOUDMENTOR_ANSWER_MODE=llm_only CLOUDMENTOR_MODEL_NAME=qwen3:4b PYTHONPATH=src python app.py --server gradio
+```
+
+You can use any model name that your local Ollama installation exposes, for example a Llama-family model, if it is already installed locally:
+
+```bash
+CLOUDMENTOR_MODEL_PROVIDER=local CLOUDMENTOR_ANSWER_MODE=llm_only CLOUDMENTOR_MODEL_NAME=llama3.1:8b PYTHONPATH=src python app.py --server gradio
+```
 
 ## llama.cpp Option
 
@@ -184,12 +201,20 @@ Approved sources must include:
 - `document_type`
 - `last_reviewed`
 
+Knowledge-base JSON files may also use common aliases: `id` for `doc_id`, `text` for `content`, and `url` for `source_url`.
+
 Use public official AWS documentation where possible. Do not use leaked, copied, or reconstructed exam dumps.
 
 Build from raw files:
 
 ```bash
 PYTHONPATH=src python scripts/build_index.py --source data/raw
+```
+
+Build from the single consolidated knowledge base:
+
+```bash
+PYTHONPATH=src python scripts/build_index.py --source data/raw/aws_knowledge.json --no-sentence-transformers
 ```
 
 ## Application Startup

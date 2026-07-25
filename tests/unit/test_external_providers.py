@@ -11,7 +11,7 @@ from unittest.mock import patch
 
 from cloudmentor.config import CloudMentorConfig
 from cloudmentor.generation.provider_factory import create_llm_provider
-from cloudmentor.generation.providers import create_provider
+from cloudmentor.generation.providers import OllamaProvider, create_provider
 
 
 class _FakeResponse:
@@ -136,6 +136,17 @@ class ExternalProviderTests(unittest.TestCase):
                 "temperature": 0.3,
             },
         )
+
+    def test_local_provider_alias_creates_ollama_provider(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp, patch.dict(
+            os.environ,
+            {"CLOUDMENTOR_MODEL_PROVIDER": "local"},
+            clear=True,
+        ):
+            config = CloudMentorConfig.from_env(Path(tmp))
+            provider = create_provider(config)
+
+        self.assertIsInstance(provider, OllamaProvider)
 
     def test_external_provider_requires_api_key(self) -> None:
         with tempfile.TemporaryDirectory() as tmp, patch.dict(
