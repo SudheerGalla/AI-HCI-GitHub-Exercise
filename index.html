@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="An explainable, privacy-preserving adaptive study interface that learns from interaction evidence."
+    />
+    <title>Adaptive Study Coach</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#question-heading">Skip to the current question</a>
+
+    <header class="site-header">
+      <div class="brand-block">
+        <div class="brand-mark" aria-hidden="true">A</div>
+        <div>
+          <p class="eyebrow">LOCAL INTELLIGENT INTERFACE</p>
+          <h1>Adaptive Study Coach</h1>
+        </div>
+      </div>
+      <div class="privacy-chip" title="No profile or answer data is transmitted">
+        <span aria-hidden="true">●</span>
+        Private by design · browser only
+      </div>
+    </header>
+
+    <main class="app-shell">
+      <section class="intro-card" aria-labelledby="intro-title">
+        <div>
+          <p class="eyebrow">YOUR LEARNING PATH</p>
+          <h2 id="intro-title">Practice that adjusts—with you in control.</h2>
+          <p>
+            Answer questions about adaptive and intelligent interfaces. A transparent
+            local model adjusts support, challenge, and presentation as evidence grows.
+          </p>
+        </div>
+        <div class="intro-stat" aria-label="Current adaptive mode">
+          <span>Active mode</span>
+          <strong id="mode-summary">Guided · Beginner</strong>
+          <small id="mode-reason">Gathering initial evidence</small>
+        </div>
+      </section>
+
+      <div class="workspace-grid">
+        <aside class="side-panel" aria-label="Learning profile and controls">
+          <section class="panel-section" aria-labelledby="profile-heading">
+            <div class="section-heading-row">
+              <div>
+                <p class="eyebrow">LIVE USER MODEL</p>
+                <h2 id="profile-heading">Learning profile</h2>
+              </div>
+              <span class="estimate-badge">Estimate</span>
+            </div>
+
+            <div class="score-ring" role="img" aria-labelledby="overall-score-label">
+              <div>
+                <strong id="overall-score">42%</strong>
+                <span id="overall-score-label">overall mastery</span>
+              </div>
+            </div>
+
+            <div id="mastery-list" class="mastery-list"></div>
+
+            <div class="profile-metrics">
+              <div><span>Accuracy</span><strong id="accuracy-value">—</strong></div>
+              <div><span>Streak</span><strong id="streak-value">0</strong></div>
+              <div><span>Attempts</span><strong id="attempt-value">0</strong></div>
+            </div>
+          </section>
+
+          <section class="panel-section controls-section" aria-labelledby="controls-heading">
+            <div class="section-heading-row">
+              <div>
+                <p class="eyebrow">MIXED INITIATIVE</p>
+                <h2 id="controls-heading">Your controls</h2>
+              </div>
+            </div>
+
+            <label class="field-label" for="difficulty-select">Difficulty</label>
+            <select id="difficulty-select">
+              <option value="auto">Auto (recommended)</option>
+              <option value="beginner">Beginner</option>
+              <option value="intermediate">Intermediate</option>
+              <option value="advanced">Advanced</option>
+            </select>
+
+            <label class="field-label" for="explanation-select">Explanation depth</label>
+            <select id="explanation-select">
+              <option value="auto">Auto (recommended)</option>
+              <option value="guided">Guided</option>
+              <option value="standard">Standard</option>
+              <option value="concise">Concise</option>
+            </select>
+
+            <label class="field-label" for="text-scale-select">Text size</label>
+            <select id="text-scale-select">
+              <option value="normal">Standard</option>
+              <option value="large">Large</option>
+              <option value="extra-large">Extra large</option>
+            </select>
+
+            <label class="toggle-row" for="contrast-toggle">
+              <span>
+                <strong>High contrast</strong>
+                <small>Strengthen borders and color contrast</small>
+              </span>
+              <input id="contrast-toggle" type="checkbox" role="switch" />
+            </label>
+
+            <label class="toggle-row" for="motion-toggle">
+              <span>
+                <strong>Reduce motion</strong>
+                <small>Remove nonessential transitions</small>
+              </span>
+              <input id="motion-toggle" type="checkbox" role="switch" />
+            </label>
+
+            <button id="reset-button" class="button button-quiet" type="button">
+              Reset local profile
+            </button>
+          </section>
+        </aside>
+
+        <section class="learning-column" aria-label="Adaptive learning activity">
+          <article class="question-card" id="question-card">
+            <div class="question-meta">
+              <span id="topic-pill" class="pill pill-topic">Adaptive UIs</span>
+              <span id="difficulty-pill" class="pill pill-difficulty">Beginner</span>
+              <span id="support-pill" class="pill pill-support">Guided support</span>
+            </div>
+
+            <p class="question-count" id="question-count">Question 1</p>
+            <h2 id="question-heading">Loading question…</h2>
+            <p id="selection-reason" class="selection-reason"></p>
+
+            <form id="answer-form">
+              <fieldset id="answer-options" class="answer-options">
+                <legend class="sr-only">Choose one answer</legend>
+              </fieldset>
+
+              <div class="confidence-row">
+                <label for="confidence-input">
+                  Confidence
+                  <span id="confidence-label">50%</span>
+                </label>
+                <input
+                  id="confidence-input"
+                  type="range"
+                  min="0"
+                  max="100"
+                  step="10"
+                  value="50"
+                />
+                <div class="range-labels" aria-hidden="true">
+                  <span>Unsure</span><span>Very sure</span>
+                </div>
+              </div>
+
+              <div class="action-row">
+                <button id="hint-button" class="button button-secondary" type="button">
+                  Show hint
+                </button>
+                <button id="submit-button" class="button button-primary" type="submit">
+                  Check answer
+                </button>
+              </div>
+            </form>
+
+            <div id="hint-panel" class="hint-panel" hidden>
+              <strong>Hint</strong>
+              <p id="hint-text"></p>
+            </div>
+
+            <div id="feedback-panel" class="feedback-panel" hidden tabindex="-1">
+              <div class="feedback-heading-row">
+                <div>
+                  <p class="eyebrow">ADAPTIVE FEEDBACK</p>
+                  <h3 id="feedback-heading"></h3>
+                </div>
+                <span id="feedback-icon" aria-hidden="true"></span>
+              </div>
+              <p id="feedback-explanation"></p>
+              <div class="feedback-actions">
+                <span id="mastery-change"></span>
+                <button id="next-button" class="button button-primary" type="button">
+                  Next recommended question
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <section class="explanation-card" aria-labelledby="adaptation-heading">
+            <div class="section-heading-row">
+              <div>
+                <p class="eyebrow">EXPLAINABLE ADAPTATION</p>
+                <h2 id="adaptation-heading">Why the interface changed</h2>
+              </div>
+              <button
+                id="log-toggle"
+                class="text-button"
+                type="button"
+                aria-expanded="true"
+                aria-controls="adaptation-log"
+              >
+                Hide details
+              </button>
+            </div>
+            <p class="explanation-intro">
+              The model uses only task-relevant interaction evidence. Automatic choices are
+              suggestions; your settings always take priority.
+            </p>
+            <ol id="adaptation-log" class="adaptation-log"></ol>
+          </section>
+
+          <section class="model-note" aria-label="Model limitation">
+            <span class="model-note-icon" aria-hidden="true">i</span>
+            <p>
+              <strong>Model limitation:</strong> Mastery is a lightweight estimate for this
+              demonstration, not a diagnostic assessment. Use Reset to remove all locally
+              stored interaction history.
+            </p>
+          </section>
+        </section>
+      </div>
+    </main>
+
+    <div id="live-region" class="sr-only" aria-live="polite"></div>
+
+    <dialog id="reset-dialog">
+      <form method="dialog">
+        <p class="eyebrow">RESET PROFILE</p>
+        <h2>Remove your local learning history?</h2>
+        <p>
+          This clears mastery estimates, attempts, settings, and the adaptation log from
+          this browser. The action cannot be undone.
+        </p>
+        <div class="dialog-actions">
+          <button class="button button-secondary" value="cancel">Cancel</button>
+          <button class="button button-danger" id="confirm-reset" value="confirm">
+            Reset profile
+          </button>
+        </div>
+      </form>
+    </dialog>
+
+    <script type="module" src="./src/app.js"></script>
+  </body>
+</html>
